@@ -1,0 +1,118 @@
+# Project Context
+
+> Items marked **TBD** have not been confirmed yet. Do not assume their values; ask the user.
+
+## 1. Project Overview
+
+- Project Name: backstage-public (後台公版 — reusable admin back-office template)
+- Project Purpose: A general-purpose admin back-office template (公版), not tied to any specific business domain. It serves as the starting point for future admin systems.
+- Project Scope (first version):
+  - User management
+  - Role and permission management
+  - Login history
+  - A setting that enables or disables multi-database mode. When enabled, tenant management is added.
+- Current Development Stage: Initial setup. `api/` is a Laravel 13 skeleton with the default `User` model and migrations, plus traits under `app/Traits/` (see section 6). `backstage/` is empty.
+
+Do not assume project requirements or functionality that have not been explicitly defined.
+
+## 2. Technology Stack
+
+Versions below were read from `composer.json`, `composer.lock`, and `package.json` on 2026-11-27.
+
+- Programming Languages: PHP (`^8.3` required; local CLI is 8.5), JavaScript
+- Frameworks: Laravel `^13.17` (installed 13.44.1)
+- Runtime Environments: PHP 8.5 (Laragon), Node.js 20
+- Databases: MySQL 8.4 (local Laragon), database `backstage_public`. The database has not been created yet, and no migrations have been run.
+- Frontend Technologies: `api/` ships Vite 8 + Tailwind CSS 4 (Laravel default). Admin frontend in `backstage/`: Vue 3
+- Backend Technologies: Laravel; database-backed session, cache, and queue drivers (local defaults)
+- Authentication: Laravel Passport, personal access tokens. Passport is not installed yet.
+- Third-Party Services: None configured. Mail uses the `log` driver locally.
+- Development Tools:
+  - Testing: Pest 5 (`pestphp/pest`, `pestphp/pest-plugin-laravel`), Mockery
+  - Formatting: Laravel Pint
+  - Logs: Laravel Pail
+  - AI tooling: Laravel Boost (MCP server via `.mcp.json`, configured for Claude Code and Junie)
+
+Always verify actual versions from project configuration files rather than relying on this document alone.
+
+## 3. Architecture Overview
+
+- Architecture Pattern: Laravel standard MVC; additional layers follow `.claude/rules/laravel/`
+- Application Structure: Monorepo with separate backend (`api/`) and admin frontend (`backstage/`)
+- Frontend and Backend Integration: The Vue 3 frontend (`backstage/`) calls the `api/` backend over HTTP, authenticating with Passport personal access tokens.
+- Multi-Database / Multi-Tenancy: Optional, controlled by a setting. When enabled, tenant management is available. The implementation approach is TBD.
+- Data Flow: TBD
+- External System Integrations: None yet
+
+Follow the established architecture. Do not introduce new architectural patterns without a practical reason.
+
+## 4. Development Environment
+
+- Operating System: Windows 10
+- Local Development Environment: Laragon (project at `C:\laragon\www\backstage-public`)
+- Package Managers: Composer 2, npm
+- Build Tools: Vite
+- Required Services: MySQL 8.4 (Laragon)
+- Environment Configuration: `api/.env` (local, not committed); template in `api/.env.example`. `APP_URL=http://localhost:8000`, timezone `Asia/Taipei` (set in `config/app.php`), locale `en`.
+- Common Commands (run in `api/`):
+  - `composer dev` — start the development stack
+  - `composer test` — run the test suite
+  - `vendor/bin/pint` — format PHP code
+
+Never assume that development, testing, and production environments share the same configuration.
+
+## 5. Project Structure
+
+Repository root: `C:\laragon\www\backstage-public` (the Git root is the parent of `api/`).
+
+| Directory | Responsibility |
+|---|---|
+| `api/` | Laravel backend application |
+| `api/.claude/rules/` | Claude Code project rules |
+| `backstage/` | Admin frontend, Vue 3 (currently empty) |
+| `files/` | Storage for all uploaded files (currently empty; settings will be added to `.env` and `config/` later) |
+| `backup/` | Storage for database backups (currently empty; settings will be added to `.env` and `config/` later) |
+
+Before creating new files or directories, inspect the existing project structure and follow established conventions.
+
+## 6. Project-Specific Conventions
+
+- Preferred Laravel package vendor: Spatie (see `laravel/01-laravel-conventions.md`)
+- API response format: Use `App\Traits\Http\ApiResponseTrait` in controllers. JSON body: `{ "status": <ResponseStatus>, "message": "<string>", "result": <data, omitted when null> }`, with the matching HTTP status code. Helpers: `okResponse`, `createdResponse`, `noContentResponse`, `badRequestResponse`, `unauthenticatedResponse`, `forbiddenResponse`, `notFoundResponse`, `tooManyAttemptsResponse`, `unexpectedErrorResponse`, `badGatewayResponse`. `noContentResponse` and `tooManyAttemptsResponse` return no body.
+  - Known gap: the trait depends on `App\Enums\Http\ResponseStatus` (with a `message()` method), which does not exist yet. It must be created before the trait is used.
+- `app/Traits/`: Traits copied in from another project. Some are domain-specific (for example facility, consumable stock, job dispatch, and SQL Server triggers). Check each one's dependencies and relevance before using it.
+- Naming, module boundaries, and other conventions: TBD — follow Laravel defaults and `.claude/rules/` until defined
+
+These conventions should reflect actual project decisions, not generic assumptions.
+
+## 7. Important Constraints
+
+- PHP `^8.3` and Laravel 13 as declared in `composer.json`
+- Database: MySQL 8.4
+- Environments: Local development only. No testing, staging, or production environment exists yet. Deployment target: TBD
+
+Do not change established constraints without explicit user approval.
+
+## 8. Project Documentation
+
+| File | Purpose |
+|---|---|
+| `README.md` (repo root) | Project name and one-line description |
+| `api/README.md` | Default Laravel README (not yet customized) |
+| `api/CLAUDE.md` | General instructions for Claude Code |
+| `api/AGENTS.md` | Laravel Boost guidelines for AI agents |
+| `api/.claude/rules/` | Detailed development rules |
+
+Read relevant documentation before implementing changes.
+
+## 9. Context Maintenance
+
+Keep this document consistent with the actual project.
+
+- Update project information when major technology or architecture decisions change.
+- Remove outdated information.
+- Do not duplicate detailed development rules maintained in other `.claude/rules/` files.
+- Do not invent missing project information.
+- If important information is unknown, inspect the project or ask the user.
+
+This document provides project context. Detailed implementation requirements are defined in their respective rule files.

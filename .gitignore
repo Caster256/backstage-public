@@ -1,0 +1,10 @@
+*
+!api/
+!backstage/
+!files/
+!backup/
+
+!api/**
+!backstage/**
+
+!.gitignore
