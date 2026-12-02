@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tenant_databases', function (Blueprint $table) {
+        Schema::create('password_histories', function (Blueprint $table) {
             $table->id();
+            $table->morphs('model');
+            $table->string('re486', 255)->comment('密碼');
+            $table->dateTime('expires_at')->nullable()->comment('過期時間');
             $table->timestamps();
         });
     }
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tenant_databases');
+        Schema::dropIfExists('password_histories');
     }
 };
