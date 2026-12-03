@@ -2,7 +2,14 @@
 
 namespace App\Providers;
 
+use App\Enums\Passport\Scope;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Passport;
+use Maatwebsite\Excel\Imports\HeadingRowFormatter;
+use OwenIt\Auditing\Models\Audit;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,7 +18,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->configureTelescope();
     }
 
     /**
@@ -19,7 +25,43 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->configureSuperAdmin();
+
+        $this->configureTelescope();
+
+        $this->configureTokenLifetimes();
+
+        $this->configureAuditDatabase();
+
+        $this->configureExcelHeadingRowFormatter();
+
+        // 開發環境預防 N + 1
+        Model::preventLazyLoading(!$this->app->isProduction());
+    }
+
+    /**
+     * 設定管理員不判斷權限
+     *
+     * @return void
+     */
+    private function configureSuperAdmin(): void
+    {
+        // Implicitly grant "Super Admin" role all permissions
+        // This works in the app by using gate-related functions like auth()->user->can() and @can()
+        Gate::before(function (User $user, $ability) {
+            $user->loadMissing([
+                'tenantUsers',
+            ]);
+
+            $isSuperAdmin = $user->is_super_admin;
+
+            $isAdmin = $user->tenantUsers
+                ->where('is_admin', true)
+                ->whereIn('tenant_id', [null, $user->current_tenant_id])
+                ->isNotEmpty();
+
+            return $isSuperAdmin || $isAdmin ? true : null;
+        });
     }
 
     /**
@@ -33,5 +75,75 @@ class AppServiceProvider extends ServiceProvider
             $this->app->register(\Laravel\Telescope\TelescopeServiceProvider::class);
             $this->app->register(TelescopeServiceProvider::class);
         }
+    }
+
+    /**
+     *  Configure the token lifetimes.
+     */
+    private function configureTokenLifetimes(): void
+    {
+        // Token Lifetime
+        Passport::tokensExpireIn(now()->addMinutes(config('passport.access_token_lifetime')));
+        Passport::refreshTokensExpireIn(now()->addMinutes(config('passport.refresh_token_lifetime')));
+
+        Passport::personalAccessTokensExpireIn(now()->addMinutes(config('passport.access_token_lifetime')));
+
+        // scope
+        Passport::tokensCan(Scope::names()->toArray());
+    }
+
+    /**
+     * Configure the audit database
+     *
+     * @return void
+     */
+    private function configureAuditDatabase(): void
+    {
+        Audit::creating(function (Audit $audit) {
+            dump(1);
+            $this->setAuditConnection($audit);
+        });
+
+        Audit::updating(function (Audit $audit) {
+            dump(2);
+            $this->setAuditConnection($audit);
+        });
+
+        Audit::deleting(function (Audit $audit) {
+            dump(3);
+            $this->setAuditConnection($audit);
+        });
+    }
+
+    /**
+     * 設定 audit 的資料庫連線
+     *
+     * @param \OwenIt\Auditing\Models\Audit $audit
+     * @return void
+     */
+    private function setAuditConnection(Audit $audit): void
+    {
+        // 確保 auditable 是模型
+        if ($audit->auditable instanceof Model) {
+            // 動態取得模型的資料庫連線
+            $connection = $audit->auditable->getConnectionName();
+
+            // 設定對應的資料庫連線
+            if ($connection) {
+                $audit->setConnection($connection);
+            }
+        }
+    }
+
+    /**
+     * 設定 excel 取得 head 的格式
+     *
+     * @return void
+     */
+    private function configureExcelHeadingRowFormatter(): void
+    {
+        HeadingRowFormatter::extend('custom', function ($value, $key) {
+            return $value;
+        });
     }
 }

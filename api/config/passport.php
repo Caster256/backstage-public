@@ -45,4 +45,7 @@ return [
 
     'connection' => env('PASSPORT_CONNECTION'),
 
+    'access_token_lifetime' => env('PASSPORT_ACCESS_TOKEN_LIFETIME'),
+
+    'refresh_token_lifetime' => env('PASSPORT_REFRESH_TOKEN_LIFETIME'),
 ];

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Hash;
@@ -27,9 +28,7 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
 use OwenIt\Auditing\Contracts\Auditable as AuditableInterface;
 use Spatie\Permission\Traits\HasRoles;
 
-
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['re486', 'remember_token'])]
 class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEmail, AuditableInterface
 {
     /** @use HasFactory<UserFactory> */
@@ -234,5 +233,15 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
         }
 
         return [$email => $this->name];
+    }
+
+    /**
+     * Relationship: password_histories
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function passwordHistories() : MorphMany
+    {
+        return $this->morphMany(PasswordHistory::class, 'model');
     }
 }

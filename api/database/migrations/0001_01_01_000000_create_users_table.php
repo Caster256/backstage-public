@@ -24,7 +24,8 @@ return new class extends Migration
             $table->date('enable_date')->nullable()->comment('啟用日期');
             $table->date('disable_date')->nullable()->comment('終止日期');
             $table->foreignId('current_tenant_id')->nullable()->comment('目前登入的 tenants.id');
-            $table->boolean('is_enabled')->default(true)->comment('帳號狀態，0: 停用、1: 啟用');
+            $table->boolean('is_enabled')->default(true)->comment('是否啟用');
+            $table->boolean('is_super_admin')->default(false)->comment('是否為超級管理員');
             $table->text('remark')->nullable()->comment('備註');
             $table->text('otp_secret')->nullable()->comment('OTP 密鑰');
             $table->rememberToken();
