@@ -10,7 +10,6 @@ use App\Traits\Database\Eloquent\CommunicationTrait;
 use App\Traits\Database\Eloquent\HasCrossDatabaseRelationshipsTrait;
 use App\Traits\Notifications\NotifiableTrait;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

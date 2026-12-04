@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: API TEMPLATE API
+  description: |
+    ---
+    ## Common specifications
+    ### # Response status codes
+
+    <div id="status-codes">
+      <table>
+        <thead>
+          <tr>
+            <td>Status code</td>
+            <td>Description</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>200 Ok</td>
+            <td>The request succeeded.</td>
+          </tr>
+          <tr>
+            <td>201 Created</td>
+            <td>The request succeeded, and a new resource was created as a result.</td>
+          </tr>
+          <tr>
+            <td>204 No content</td>
+            <td>There is no content to send for this request, but the headers may be useful.</td>
+          </tr>
+          <tr>
+            <td>400 Bad request</td>
+            <td>The server cannot or will not process the request due to something that is perceived to be a client error.</td>
+          </tr>
+          <tr>
+            <td>401 Unauthenticated</td>
+            <td>The request requires user authentication.</td>
+          </tr>
+          <tr>
+            <td>403 Forbidden</td>
+            <td>The client does not have access rights to the content.</td>
+          </tr>
+          <tr>
+            <td>404 Not found</td>
+            <td>The server cannot find the requested resource.</td>
+          </tr>
+          <tr>
+            <td>429 Too many attempts</td>
+            <td>The user has sent too many requests in a given amount of time.</td>
+          </tr>
+          <tr>
+            <td>500 Unexpected error</td>
+            <td>The server has encountered a situation it does not know how to handle.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  version: 1.0.0
+
+servers:
+  - url: "{protocol}://{domain}/api"
+    variables:
+      protocol:
+        default: https
+        enum:
+          - http
+          - https
+
+tags:
+  - name: Authentication
+  - name: Role
+  - name: User

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\Permission\ActionName;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Mattiverse\Userstamps\Traits\Userstamps;
 use Spatie\Permission\Models\Permission as SpatiePermission;
 

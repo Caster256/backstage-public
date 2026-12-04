@@ -49,18 +49,22 @@ class AppServiceProvider extends ServiceProvider
         // Implicitly grant "Super Admin" role all permissions
         // This works in the app by using gate-related functions like auth()->user->can() and @can()
         Gate::before(function (User $user, $ability) {
+            $isSuperAdmin = $user->is_super_admin;
+
+            if ($isSuperAdmin) {
+                return true;
+            }
+
             $user->loadMissing([
                 'tenantUsers',
             ]);
 
-            $isSuperAdmin = $user->is_super_admin;
-
             $isAdmin = $user->tenantUsers
                 ->where('is_admin', true)
-                ->whereIn('tenant_id', [null, $user->current_tenant_id])
+                ->where('tenant_id', $user->current_tenant_id)
                 ->isNotEmpty();
 
-            return $isSuperAdmin || $isAdmin ? true : null;
+            return $isAdmin ? true : null;
         });
     }
 
@@ -83,10 +87,10 @@ class AppServiceProvider extends ServiceProvider
     private function configureTokenLifetimes(): void
     {
         // Token Lifetime
-        Passport::tokensExpireIn(now()->addMinutes(config('passport.access_token_lifetime')));
-        Passport::refreshTokensExpireIn(now()->addMinutes(config('passport.refresh_token_lifetime')));
+        Passport::tokensExpireIn(now()->addMinutes(+config('passport.access_token_lifetime')));
+        Passport::refreshTokensExpireIn(now()->addMinutes(+config('passport.refresh_token_lifetime')));
 
-        Passport::personalAccessTokensExpireIn(now()->addMinutes(config('passport.access_token_lifetime')));
+        Passport::personalAccessTokensExpireIn(now()->addMinutes(+config('passport.access_token_lifetime')));
 
         // scope
         Passport::tokensCan(Scope::names()->toArray());

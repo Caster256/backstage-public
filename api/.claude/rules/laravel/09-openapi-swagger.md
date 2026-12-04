@@ -39,7 +39,7 @@ storage/
 
 ### File Organization
 
-- Use `storage/api-docs/src/api.yaml` as the OpenAPI entry point.
+- Use `../../../storage/api-docs/backstage/src` as the OpenAPI entry point.
 - Organize endpoint definitions under `paths/`.
 - Organize reusable data structures under `schemas/`.
 - Place shared parameters under `parameters/`.
@@ -282,4 +282,4 @@ OpenAPI documentation must describe the actual API contract.
 
 Maintain YAML source files as the primary documentation source, use reusable components where appropriate, and keep specifications synchronized with implementation changes.
 
-A successfully bundled specification does not guarantee that the documented API behavior is correct. Always verify documentation against the actual application behavior.
+A successfully bundled specification does not guarantee that the documented API behavior is correct. Always verify documentation against the actual application behavior.
