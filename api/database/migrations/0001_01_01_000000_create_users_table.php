@@ -18,7 +18,7 @@ return new class extends Migration
             $table->id();
             $table->string('account', 100)->comment('帳號')->unique();
             $table->string('re486', 255)->comment('密碼');
-            $table->string('name', 400)->comment('姓名');
+            $table->text('name')->comment('姓名');
             $table->tinyInteger('gender')->nullable()->comment('性別，0: 男性、1: 女性、2: 其他');
             $table->date('birth')->nullable()->comment('生日');
             $table->date('enable_date')->nullable()->comment('啟用日期');

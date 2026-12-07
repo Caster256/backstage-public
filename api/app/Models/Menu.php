@@ -19,7 +19,7 @@ class Menu extends Model
      *
      * @var string
      */
-    protected $table = 'menu';
+    protected $table = 'menus';
 
     /**
      * The attributes that aren't mass assignable.

@@ -89,7 +89,7 @@ class MenuItemSeeder extends Seeder
                 'is_external' => false,
                 'is_new_page' => false,
                 'is_show' => true,
-                'status' => true,
+                'is_enabled' => true,
                 'children' => [
                     [
                         'menu_id' => Type::BACKSTAGE,
@@ -101,7 +101,7 @@ class MenuItemSeeder extends Seeder
                         'is_external' => false,
                         'is_new_page' => false,
                         'is_show' => true,
-                        'status' => true,
+                        'is_enabled' => true,
                         'children' => [],
                     ],
                     [
@@ -114,7 +114,7 @@ class MenuItemSeeder extends Seeder
                         'is_external' => false,
                         'is_new_page' => false,
                         'is_show' => true,
-                        'status' => true,
+                        'is_enabled' => true,
                         'children' => [
                             [
                                 'menu_id' => Type::BACKSTAGE,
@@ -126,7 +126,7 @@ class MenuItemSeeder extends Seeder
                                 'is_external' => false,
                                 'is_new_page' => false,
                                 'is_show' => true,
-                                'status' => true,
+                                'is_enabled' => true,
                                 'children' => [],
                             ],
                             [
@@ -139,7 +139,7 @@ class MenuItemSeeder extends Seeder
                                 'is_external' => false,
                                 'is_new_page' => false,
                                 'is_show' => true,
-                                'status' => true,
+                                'is_enabled' => true,
                                 'children' => [],
                             ],
                         ],

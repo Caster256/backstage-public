@@ -40,11 +40,17 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => env('FILE_PATH') ?: storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
+        ],
+
+        'backup_public' => [
+            'driver' => 'local',
+            'root' => env('BACKUP_PATH') ?: storage_path('app'),
+            'throw' => false,
         ],
 
         's3' => [
@@ -74,7 +80,7 @@ return [
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage') =>  env('FILE_PATH') ?: storage_path('app/public'),
     ],
 
 ];

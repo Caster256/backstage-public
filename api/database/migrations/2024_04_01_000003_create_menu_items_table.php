@@ -23,12 +23,11 @@ return new class extends Migration
             $table
                 ->foreignId('menu_id')
                 ->comment('menus.id')
-                ->constrained('menu')
+                ->constrained('menus')
                 ->cascadeOnDelete();
             $table->foreignId('permission_id')
                 ->nullable()
-                ->comment("{$permissionTableNames['permissions']}.id")
-                ->constrained($permissionTableNames['permissions']);
+                ->comment("{$permissionTableNames['permissions']}.id");
             $table->string('name', 50)->nullable()->comment('name');
             $table->string('icon', 30)->nullable()->comment('icon');
             $table->string('key')->nullable()->comment('key');

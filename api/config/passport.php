@@ -45,7 +45,16 @@ return [
 
     'connection' => env('PASSPORT_CONNECTION'),
 
-    'access_token_lifetime' => env('PASSPORT_ACCESS_TOKEN_LIFETIME'),
+    /**
+     * access token lifetime (unit: minute)
+     * 預設: 1年
+     */
+    'access_token_lifetime' => (int) env('PASSPORT_ACCESS_TOKEN_LIFETIME', 525600),
 
-    'refresh_token_lifetime' => env('PASSPORT_REFRESH_TOKEN_LIFETIME'),
+    /**
+     * refresh token lifetime (unit: minute)
+     * must greater than or equal to access_token_lifetime
+     * 預設: 1年
+     */
+    'refresh_token_lifetime' => (int) env('PASSPORT_REFRESH_TOKEN_LIFETIME', 525600),
 ];

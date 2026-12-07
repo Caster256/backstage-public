@@ -26,7 +26,7 @@ trait AuthorColumnsTrait
         $table->timestamp('created_at')->useCurrent()->comment('建立時間');
         $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate()->comment('修改時間');
         if ($useSoftDelete) {
-            $table->timestamp('deleted_at')->comment('刪除時間');
+            $table->timestamp('deleted_at')->nullable()->comment('刪除時間');
         }
     }
 
