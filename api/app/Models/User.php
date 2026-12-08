@@ -60,12 +60,14 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
      * {@inheritDoc}
      */
     protected $auditInclude = [
+        'account',
         'gender',
         'birth',
         'enable_date',
         'disable_date',
         'current_tenant_id',
         'is_enabled',
+        'is_super_admin',
         'remark',
     ];
 
@@ -91,6 +93,7 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
             'enable_date' => 'immutable_date',
             'disable_date' => 'immutable_date',
             'is_enabled' => 'boolean',
+            'is_super_admin' => 'boolean',
             'otp_secret' => 'encrypted',
         ];
     }
@@ -242,5 +245,15 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
     public function passwordHistories() : MorphMany
     {
         return $this->morphMany(PasswordHistory::class, 'model');
+    }
+
+    /**
+     * 關聯 access_logs
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function accessLogs() : MorphMany
+    {
+        return $this->morphMany(AccessLog::class, 'model');
     }
 }
