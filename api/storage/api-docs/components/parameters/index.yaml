@@ -1,0 +1,248 @@
+Page:
+  in: query
+  name: page
+  schema:
+    type: object
+  style: deepObject
+  explode: true
+  allowReserved: true
+  example:
+    number: 1
+    size: 10
+Filter:
+  in: query
+  name: filter
+  schema:
+    type: object
+  style: deepObject
+  explode: true
+  allowReserved: true
+  description: |
+    example:
+    ```json
+      {
+        "search": "David,Jason"
+      }
+    ```
+Sort:
+  in: query
+  name: sort
+  schema:
+    type: array
+  style: form
+  explode: false
+  description: |
+    - asc: email
+    - desc: -email
+
+    example: email,-first_name
+User:
+  in: path
+  name: user
+  required: true
+  schema:
+    type: integer
+  description: user id
+Role:
+  in: path
+  name: role
+  required: true
+  schema:
+    type: integer
+  description: role id
+Facility:
+  in: path
+  name: facility
+  required: true
+  schema:
+    type: integer
+  description: facility id
+Department:
+  in: path
+  name: department
+  required: true
+  schema:
+    type: integer
+  description: department id
+Employee:
+  in: path
+  name: employee
+  required: true
+  schema:
+    type: integer
+  description: employee id
+EmployeeCertificate:
+  in: path
+  name: employee-certificate
+  required: true
+  schema:
+    type: integer
+  description: employee certificate id
+Vehicle:
+  in: path
+  name: vehicle
+  required: true
+  schema:
+    type: integer
+  description: vehicle id
+Instrument:
+  in: path
+  name: instrument
+  required: true
+  schema:
+    type: integer
+  description: instrument id
+Maintain:
+  in: path
+  name: maintain
+  required: true
+  schema:
+    type: integer
+  description: maintain id
+Consumable:
+  in: path
+  name: consumable
+  required: true
+  schema:
+    type: integer
+  description: consumable id
+ConsumableStockIn:
+  in: path
+  name: consumable-stock-in
+  required: true
+  schema:
+    type: integer
+  description: consumable stock in id
+ConsumableStockOut:
+  in: path
+  name: consumable-stock-out
+  required: true
+  schema:
+    type: integer
+  description: consumable stock out id
+requisition:
+  in: path
+  name: requisition
+  required: true
+  schema:
+    type: integer
+  description: requisition id
+Calendar:
+  in: path
+  name: calendar
+  required: true
+  schema:
+    type: integer
+  description: calendar id
+CalendarSetting:
+  in: path
+  name: calendar-setting
+  required: true
+  schema:
+    type: integer
+  description: calendar setting id
+Supplier:
+  in: path
+  name: supplier
+  required: true
+  schema:
+    type: integer
+  description: supplier id
+SupplierContact:
+  in: path
+  name: supplier-contact
+  required: true
+  schema:
+    type: integer
+  description: supplier contact id
+MedicalOrder:
+  in: path
+  name: medical-order
+  required: true
+  schema:
+    type: integer
+  description: medical order id
+MedicalOrderSetting:
+  in: path
+  name: medical-order-setting
+  required: true
+  schema:
+    type: integer
+  description: medical order setting id
+Quotation:
+  in: path
+  name: quotation
+  required: true
+  schema:
+    type: integer
+  description: quotation id
+MedicalOrderOption:
+  in: path
+  name: medical-order-option
+  required: true
+  schema:
+    type: integer
+  description: medical order option id
+QualifiedList:
+  in: path
+  name: qualified-list
+  required: true
+  schema:
+    type: integer
+  description: qualified list id
+DeliveryOrder:
+  in: path
+  name: delivery-order
+  required: true
+  schema:
+    type: integer
+  description: delivery order id
+JobDispatch:
+  in: path
+  name: job-dispatch
+  required: true
+  schema:
+    type: integer
+  description: job-dispatch id
+jobDispatchQuestionnaire:
+  in: path
+  name: job-dispatch-questionnaire
+  required: true
+  schema:
+    type: integer
+  description: job-dispatch questionnaire id
+CheckInCounterManagement:
+  in: path
+  name: check-in-counter-management
+  required: true
+  schema:
+    type: integer
+  description: check in counter management id
+CheckInCounterManagementTeam:
+  in: path
+  name: check-in-counter-management-team
+  required: true
+  schema:
+    type: integer
+  description: check in counter management team id
+Checkpoint:
+  in: path
+  name: checkpoint
+  required: true
+  schema:
+    type: integer
+  description: checkpoint id
+HealthLevelDescription:
+  in: path
+  name: health-level-description
+  required: true
+  schema:
+    type: integer
+  description: health level description id
+Client:
+  in: path
+  name: client
+  required: true
+  schema:
+    type: integer
+  description: client id

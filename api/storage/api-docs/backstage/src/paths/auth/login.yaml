@@ -1,0 +1,127 @@
+post:
+  summary: Login.
+  tags:
+    - Authentication
+  operationId: login
+  security: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            account:
+              type: string
+              format: email
+            password:
+              type: string
+              format: password
+            captcha:
+              type: object
+              properties:
+                code:
+                  type: string
+                key:
+                  type: string
+          required:
+            - account
+            - password
+            - captcha
+        example:
+          account: test@example.com
+          password: test1234!
+          captcha:
+            code: abc123
+            key: ""
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                properties:
+                  mfa_enabled:
+                    type: boolean
+                  facilities:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        is_admin:
+                          type: boolean
+                  identity:
+                    $ref: "../../api.yaml#/components/schemas/Identity"
+                  user:
+                    type: object
+                    properties:
+                      is_admin:
+                        type: boolean
+                      default_verification_method:
+                        $ref: "../../api.yaml#/components/schemas/VerificationMethod"
+          example:
+            status: 200
+            message: Success.
+            result:
+              mfa_enabled: false
+              facilities:
+                - id: 1
+                  name: 機構一
+                  is_admin: true
+              identity:
+                token_type: Bearer
+                expires_in: 1800
+                access_token: "xxx"
+              user:
+                is_admin: true
+                default_verification_method: 0
+    "400":
+      description: Bad request.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            TooManyFailedLoginAttempts:
+              $ref: "../../api.yaml#/components/examples/response/TooManyFailedLoginAttempts"
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            UserIsDisabled:
+              $ref: "../../api.yaml#/components/examples/response/UserIsDisabled"
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            InvalidUser:
+              $ref: "../../api.yaml#/components/examples/response/InvalidUser"
+            UserNotFound:
+              $ref: "../../api.yaml#/components/examples/response/UserNotFound"
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            ParameterVerificationFailed:
+              $ref: "../../api.yaml#/components/examples/response/ParameterVerificationFailed"

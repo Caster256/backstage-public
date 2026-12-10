@@ -1,0 +1,103 @@
+VerificationMethod:
+  description: |
+    - 0: email
+    - 1: cellphone
+  type: integer
+  enum:
+    - 0
+    - 1
+Identity:
+  type: object
+  properties:
+    token_type:
+      type: string
+    expires_in:
+      description: "access token lifetime (unit: second)"
+      type: integer
+    access_token:
+      type: string
+#    refresh_token:
+#      type: string
+CommunicationPreference:
+  description: |
+    - phone: Phone Call
+    - email: Email
+    - text: Text
+  type: string
+  enum:
+    - phone
+    - email
+    - text
+PermissionTable:
+  type: object
+  properties:
+    name:
+      type: string
+    permission_names:
+      type: array
+      items:
+        type: string
+    children:
+      type: array
+      items:
+        $ref: "#/PermissionTable"
+StrEnum:
+  type: object
+  properties:
+    key:
+      type: string
+    name:
+      type: string
+IntEnum:
+  type: object
+  properties:
+    key:
+      type: integer
+    name:
+      type: string
+ResponseNoResult:
+  type: object
+  properties:
+    status:
+      type: integer
+    message:
+      type: string
+PostFiles:
+  type: object
+  properties:
+    temporary_file_ids:
+      type: array
+      items:
+        type: integer
+PutFiles:
+  type: object
+  properties:
+    ids:
+      type: array
+      items:
+        type: integer
+    temporary_file_ids:
+      type: array
+      items:
+        type: integer
+SingleMedia:
+  $ref: "./media/file.yaml"
+PluralMedia:
+  $ref: "./media/files.yaml"
+MyMenu:
+  type: object
+  properties:
+    name:
+      type: string
+    icon:
+      type: string
+    url:
+      type: string
+    is_external:
+      type: boolean
+    is_new_page:
+      type: boolean
+    children:
+      type: array
+      items:
+        $ref: "#/MyMenu"

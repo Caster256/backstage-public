@@ -1,0 +1,32 @@
+Filter:
+  type: object
+  properties:
+    status:
+      type: boolean
+    search:
+      type: string
+Page:
+  type: object
+  properties:
+    number:
+      type: number
+    size:
+      type: number
+Sort:
+  type: string
+
+LookupValueFilter:
+  type: object
+  properties:
+    type_code:
+      type: string
+    type_status:
+      type: boolean
+    value_status:
+      type: boolean
+
+UserFilter:
+  type: object
+  properties:
+    department:
+      type: string

@@ -1,0 +1,550 @@
+Ok:
+  summary: "status: 200"
+  value:
+    status: 200
+    message: Success.
+ParameterVerificationFailed:
+  summary: "status: 1000"
+  value:
+    status: 1000
+    message: Parameter verification failed.
+    result:
+      captcha.code: [ "The captcha code is incorrect." ]
+NotEnoughMealBreak:
+  summary: "status: 1001"
+  value:
+    status: 1001
+    message: Not enough meal break.
+FileUploadFailed:
+  summary: "status: 1002"
+  value:
+    status: 1002
+    message: File upload failed.
+WorkingHoursAbnormal:
+  summary: "status: 1003"
+  value:
+    status: 1003
+    message: Working hours are abnormal or uncalculated.
+    result:
+      employees:
+        - employee_no: A123456
+          timecards:
+            - timecard_date: "2023-02-05"
+              timecard_details:
+                - punch_time: "2023-02-06 02:00:00"
+                  punch_type: 0
+FailedToSendSms:
+  summary: "status: 1004"
+  value:
+    status: 1004
+    message: Failed to send SMS.
+FailedToSendEmail:
+  summary: "status: 1005"
+  value:
+    status: 1005
+    message: Failed to send email.
+EmptyPbjData:
+  summary: "status: 1006"
+  value:
+    status: 1006
+    message: Employee's hire/termination data and staffing hours data cannot be empty at the same time.
+ImageCannotRecognizeFace:
+  summary: "status: 1007"
+  value:
+    status: 1007
+    message: The image cannot recognize the face.
+TooManyFailedLoginAttempts:
+  summary: "status: 1009"
+  value:
+    status: 1009
+    message: Too many failed login attempts. Please try again in 10 minutes.
+PasswordHasBeenUsed:
+  summary: "status: 1010"
+  value:
+    status: 1010
+    message: The password has been used.
+PasswordIsIncorrect:
+  summary: "status: 1011"
+  value:
+    status: 1011
+    message: The password is incorrect.
+EmailVerified:
+  summary: "status: 1012"
+  value:
+    status: 1012
+    message: Email already verified.
+CellphoneVerified:
+  summary: "status: 1013"
+  value:
+    status: 1013
+    message: Cellphone already verified.
+EmployeeHireDateDoesNotExist:
+  summary: "status: 1016"
+  value:
+    status: 1016
+    message: "Employee hire date does not exist: name."
+UserIsDisabled:
+  summary: "status: 1017"
+  value:
+    status: 1017
+    message: User is disabled.
+UserEntityOnlyOneLeft:
+  summary: "status: 1019"
+  value:
+    status: 1019
+    message: Can't delete this entity, it's the only one left.
+ApprovalStagesError:
+  summary: "status: 1020"
+  value:
+    status: 1020
+    message: Approval stages have not been fully set.
+InsufficientHoursAvailable:
+  summary: "status: 1021"
+  value:
+    status: 1021
+    message: Insufficient hours available.
+    result:
+      max_hours: 1.58
+NotEligibleToApplyBereavement:
+  summary: "status: 1022"
+  value:
+    status: 1022
+    message: Not eligible to apply for bereavement leave.
+CountLimitReached:
+  summary: "status: 1023"
+  value:
+    status: 1023
+    message: Count limit reached.
+MedicalOrderCodeDisabled:
+  summary: "status: 1025"
+  value:
+    status: 1025
+    message: 該醫令代碼已存在集合醫令，是否停用該醫令並建立單一醫令？
+FailedToJobDispatchQuestionnaireMonth:
+  summary: "status: 1026"
+  value:
+    status: 1026
+    message: 3 月份的問卷已關閉，請選擇 4 月份的問卷填寫
+CheckpointDoNotDelete:
+  summary: "status: 1101"
+  value:
+    status: 1101
+    message: 已有受檢者站點進度紀錄，故不能刪除
+UserAccountExists:
+  summary: "status: 4001"
+  value:
+    status: 4001
+    message: User account already exists.
+DepartmentUserExists:
+  summary: "status: 4002"
+  value:
+    status: 4002
+    message: 該部門還有使用者，請先移除使用者後再刪除
+UserFacilityExists:
+  summary: "status: 4003"
+  value:
+    status: 4003
+    message: 使用者已擁有該機構
+FacilityCodeExists:
+  summary: "status: 4004"
+  value:
+    status: 4004
+    message: 機構代碼重複
+RoleExists:
+  summary: "status: 4005"
+  value:
+    status: 4005
+    message: 角色名稱已存在
+RoleUserExists:
+  summary: "status: 4006"
+  value:
+    status: 4006
+    message: 目前有帳號設定該角色，請至[帳號管理]將相關人員的角色進行更新.
+    result:
+      - facility: 中文醫院
+        role: Role1
+        user: [ user1 ]
+DivisionExists:
+  summary: "status: 4007"
+  value:
+    status: 4007
+    message: Division already exists.
+EmployeeEntityExists:
+  summary: "status: 4007"
+  value:
+    status: 4007
+    message: The employee's entity already exists.
+RoleCodeExists:
+  summary: "status: 4008"
+  value:
+    status: 4008
+    message: 角色代碼已存在
+MinorMenuExists:
+  summary: "status: 4009"
+  value:
+    status: 4009
+    message: 該選單已有次選單，不能刪除
+MenuContentExists:
+  summary: "status: 4010"
+  value:
+    status: 4010
+    message: 該選單已有網站內容，不能刪除
+DivisionUserExists:
+  summary: "status: 4011"
+  value:
+    status: 4011
+    message: 目前有帳號設定該科室，請至[帳號管理]將相關人員的科室進行更新.
+    result:
+      - division: 科室一
+        user: [ user_1 ]
+WebContentListCategoryExists:
+  summary: "status: 4012"
+  value:
+    status: 4012
+    message: 分類已被使用，請至[列表管理]將相關的資料進行更新
+    result: [ 分類一, 分類二 ]
+WebContentListExists:
+  summary: "status: 4013"
+  value:
+    status: 4013
+    message: 列表管理中還有資料，故無法刪除
+PunchTypeExists:
+  summary: "status: 4014"
+  value:
+    status: 4014
+    message: The punch type [{punch_type}] already exists. Please delete the data first.
+DepartmentNameExists:
+  summary: "status: 4015"
+  value:
+    status: 4015
+    message: 部門名稱重複
+DepartmentShortNameExists:
+  summary: "status: 4016"
+  value:
+    status: 4016
+    message: 部門簡稱重複
+DepartmentCodeExists:
+  summary: "status: 4017"
+  value:
+    status: 4017
+    message: 部門代碼重複
+FacilityNameExists:
+  summary: "status: 4018"
+  value:
+    status: 4018
+    message: 機構名稱(中文)重複
+FacilityShortNameExists:
+  summary: "status: 4019"
+  value:
+    status: 4019
+    message: 機構簡稱重複
+FacilityInstitutionCodeExists:
+  summary: "status: 4020"
+  value:
+    status: 4020
+    message: 醫事機構代碼重複
+EmployeeNoExists:
+  summary: "status: 4021"
+  value:
+    status: 4021
+    message: 工號重複
+EmployeeIdentityCardExists:
+  summary: "status: 4022"
+  value:
+    status: 4022
+    message: 身分證重複
+EmployeeCertificateNoExists:
+  summary: "status: 4023"
+  value:
+    status: 4023
+    message: 證照號碼重複
+VehicleNoExists:
+  summary: "status: 4024"
+  value:
+    status: 4024
+    message: 車輛編號重複
+VehicleLicenseExists:
+  summary: "status: 4025"
+  value:
+    status: 4025
+    message: 車牌號碼重複
+InstrumentNoExists:
+  summary: "status: 4030"
+  value:
+    status: 4030
+    message: 儀器編號重複
+InstrumentPropertyNumberExists:
+  summary: "status: 4031"
+  value:
+    status: 4031
+    message: 公司財產編號重複
+InstrumentSerialExists:
+  summary: "status: 4032"
+  value:
+    status: 4032
+    message: 序號重複
+MaintainNoExists:
+  summary: "status: 4033"
+  value:
+    status: 4033
+    message: 維護編號重複
+CalendarDatetimeExists:
+  summary: "status: 4034"
+  value:
+    status: 4034
+    message: 此時段已有其他行程，是否仍要儲存此行程
+OverCalendarMaxTrip:
+  summary: "status: 4035"
+  value:
+    status: 4035
+    message: 已超過最大行程數量，是否仍要新增/編輯此行程
+MedicalOrderCodeExists:
+  summary: "status: 4700"
+  value:
+    status: 4700
+    message: 系統內已存在此醫令代碼的單一醫令，僅能再建立一筆集合醫令。
+MedicalOrderVerificationSystemCodeExists:
+  summary: "status: 4701"
+  value:
+    status: 4701
+    message: 檢驗系統碼重複
+MedicalOrderSettingCodeExists:
+  summary: "status: 4703"
+  value:
+    status: 4703
+    message: 參考值代碼重複
+MedicalOrderNhiCodeExists:
+  summary: "status: 4702"
+  value:
+    status: 4702
+    message: 健保代碼重複
+OccupationalInjuryCodeMedicalOrderExists:
+  summary: "status: 4704"
+  value:
+    status: 4704
+    message: 該醫令代碼已與職災代碼綁定，請先刪除職災代碼後再進行停用
+MedicalOrderCodeStatusExists:
+  summary: "status: 4705"
+  value:
+    status: 4705
+    message: 系統內已存在相同醫令代碼之集合醫令，請先停用該集合醫令再進行啟用
+ConsumableCurrentStockQuantityExists:
+  summary: "status: 4706"
+  value:
+    status: 4706
+    message: 此耗材仍有庫存，請先將庫存歸零後再刪除耗材。
+ConsumableRequisitionExists:
+  summary: "status: 4707"
+  value:
+    status: 4707
+    message: 此耗材仍有請領申請，請先刪除請領申請後再刪除耗材。
+ConsumableBatchNoExists:
+  summary: "status: 4708"
+  value:
+    status: 4708
+    message: 批號重複
+MedicalOrderOptionNameExists:
+  summary: "status: 4709"
+  value:
+    status: 4709
+    message: 名稱重複
+MedicalOrderExists:
+  summary: "status: 4710"
+  value:
+    status: 4710
+    message: 醫令已存在該選項，故無法刪除
+JobDispatchExists:
+  summary: "status: 4711"
+  value:
+    status: 4711
+    message: 此派工已存在相同的時段
+CertificateCertifiedExists:
+  summary: "status: 4730"
+  value:
+    status: 4730
+    message: 該人員已有掛照證照，請先取消現有掛照狀態
+ConsumableConsumableCodeExists:
+  summary: "status: 4026"
+  value:
+    status: 4026
+    message: 耗材代碼重複
+ConsumableNameExists:
+  summary: "status: 4027"
+  value:
+    status: 4027
+    message: 耗材名稱重複
+SupplierNameExists:
+  summary: "status: 4039"
+  value:
+    status: 4039
+    message: 名稱重複
+SupplierTaxIdExists:
+  summary: "status: 4040"
+  value:
+    status: 4040
+    message: 統一編號重複
+InstrumentRelationSupplierExists:
+  summary: "status: 4041"
+  value:
+    status: 4041
+    message: 該供應商已被儀器所使用，故無法刪除
+DeliveryOrderExists:
+  summary: "status: 4720"
+  value:
+    status: 4720
+    message: 交付單重複
+CheckInCounterManagementIdCodeExists:
+  summary: "status: 4800"
+  value:
+    status: 4800
+    message: 識別碼重複
+CheckpointCodeExists:
+  summary: "status: 4802"
+  value:
+    status: 4802
+    message: 代碼重複
+CheckpointStatusExists:
+  summary: "status: 4803"
+  value:
+    status: 4803
+    message: 該健檢條碼xxx!!
+HealthLevelExistsCanNotDelete:
+  summary: "status: 4950"
+  value:
+    status: 4950
+    message: 該級數已被使用，故無法刪除!
+HealthLevelMedicalOrderExists:
+  summary: "status: 4951"
+  value:
+    status: 4951
+    message: 醫令已存在!
+InvalidPasswordResetToken:
+  summary: "status: 5000"
+  value:
+    status: 5000
+    message: The password reset token is invalid or expired.
+InvalidVerificationMethod:
+  summary: "status: 5001"
+  value:
+    status: 5001
+    message: The verification method is invalid.
+InvalidHireDate:
+  summary: "status: 5004"
+  value:
+    status: 5004
+    message: The hire date is invalid.
+InvalidUser:
+  summary: "status: 5005"
+  value:
+    status: 5005
+    message: Invalid user account or password.
+InvalidVerificationCode:
+  summary: "status: 5006"
+  value:
+    status: 5006
+    message: The otp is invalid or expired.
+InvalidExcelHeading:
+  summary: "status: 5007"
+  value:
+    status: 5007
+    message: 此檔案非指定格式，請使用正確的格式匯入!
+InvalidMedicalOrderCode:
+  summary: "status: 5008"
+  value:
+    status: 5008
+    message: 同一醫令代碼僅能各建立一筆單一醫令與集合醫令，不可重複新增。
+InvalidJobDispatchQuestionnaireUrl:
+  summary: "status: 5009"
+  value:
+    status: 5009
+    message: 派工問卷路徑無效，請使用正確的路徑！。
+InvalidEmployee:
+  summary: "status: 5010"
+  value:
+    status: 5010
+    message: 您已被停用，故無法瀏覽與填寫！。
+CurrentStockQuantityInsufficienty:
+  summary: "status: 6000"
+  value:
+    status: 6000
+    message: 目前庫存量不足
+ExportNoData:
+  summary: "status: 6001"
+  value:
+    status: 6001
+    message: 匯出失敗！無符合資料！
+ImportDataError:
+  summary: "status: 6002"
+  value:
+    status: 6002
+    message: 匯入失敗！資料錯誤！
+DataFormatIncorrect:
+  summary: "status: 6001"
+  value:
+    status: 6001
+    message: The Data format is incorrect.
+    result:
+      total_row: 3
+      error_location:
+        row: 2
+        column: "A"
+CalendarSyncError:
+  summary: "status: 6100"
+  value:
+    status: 6100
+    message: 行事曆同步失敗，xxxxx
+CheckInCounterManagementHasCheckIn:
+  summary: "status: 6150"
+  value:
+    status: 6150
+    message: 該櫃點已經有報到紀錄，故無法刪除
+CheckInCounterManagementTeamHasCheckIn:
+  summary: "status: 6151"
+  value:
+    status: 6151
+    message: 該 team 已經有報到紀錄，故無法刪除
+CheckInCounterNanagementTeamIsBound:
+  summary: "status: 6152"
+  value:
+    status: 6152
+    message: 該 team 已經被綁定了
+CheckInCounterNanagementTeamAbnormal:
+  summary: "status: 6153"
+  value:
+    status: 6153
+    message: 綁定的 team 不存在或已被停用，請重新綁定
+DeviceIsBound:
+  summary: "status: 6153"
+  value:
+    status: 6153
+    message: 已經被綁定了，請重新選擇
+DeviceAbnormal:
+  summary: "status: 6154"
+  value:
+    status: 6154
+    message: 不存在或已被停用，請重新選擇綁定
+TargetSomeRepetition:
+  summary: "status: 6303"
+  value:
+    status: 6303
+    message: 目標%s已有部分重複設定，是否覆蓋?
+NoCheckModeCanCopy:
+  summary: "status: 6304"
+  value:
+    status: 6304
+    message: 複製失敗，找不到對應的健檢模式。
+UserNotFound:
+  summary: "status: 7002"
+  value:
+    status: 7002
+    message: User not found.
+JobDispatchQuestionnaireEmployeeNotFound:
+  summary: "status: 7003"
+  value:
+    status: 7003
+    message: 您沒有權限瀏覽與填寫！
+RoleNotFoundNoSave:
+  summary: "status: 7004"
+  value:
+    status: 7004
+    message: Roles not exist(s), so this will not be save.

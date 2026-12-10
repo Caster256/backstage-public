@@ -1,0 +1,7 @@
+TenantId:
+  in: header
+  name: X-Tenant-Id
+  description: 機構 Id
+  required: true
+  schema:
+    type: number

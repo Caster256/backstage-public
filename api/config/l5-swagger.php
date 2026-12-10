@@ -12,17 +12,17 @@ return [
                 /*
                  * Route for accessing api documentation interface
                  */
-                'api' => 'api-docs/backstage',
+                'api' => 'api-docs',
 
                 /*
                  * Route for accessing parsed swagger annotations.
                 */
-                'docs' => 'api-docs-backstage.json',
+                'docs' => 'api-docs.json',
 
                 /*
                  * Route for Oauth2 authentication callback.
                 */
-                'oauth2_callback' => 'api-docs/backstage/oauth2-callback',
+                'oauth2_callback' => 'api-docs/oauth2-callback',
             ],
             'paths' => [
                 /*

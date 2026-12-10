@@ -1,0 +1,12 @@
+type: object
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+  file_name:
+    type: string
+  size:
+    type: integer
+  url:
+    type: string

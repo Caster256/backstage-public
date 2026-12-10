@@ -57,7 +57,7 @@ info:
   version: 1.0.0
 
 servers:
-  - url: "{protocol}://{domain}/api"
+  - url: "{protocol}://{domain}/api/common"
     variables:
       protocol:
         default: https
@@ -66,5 +66,37 @@ servers:
           - https
 
 tags:
-  - name: Calendar
+  - name: Captcha
   - name: FileUpload
+
+paths:
+  # Captcha
+  /captcha:
+    $ref: "./paths/captcha/captcha.yaml"
+
+  # FileUpload
+  /system/temporary/files/upload:
+    $ref: "./paths/system/temporary/file-upload.yaml"
+
+components:
+  schemas:
+    $ref: "../../components/schemas/index.yaml"
+  examples:
+    $ref: "../../components/examples/index.yaml"
+  parameters:
+    $ref: "../../components/parameters/index.yaml"
+  responses:
+    $ref: "../../components/responses/index.yaml"
+  requestBodies:
+    $ref: "../../components/request-bodies/index.yaml"
+  securitySchemes:
+    $ref: "../../components/security-schemes/index.yaml"
+  headers:
+    $ref: "../../components/headers/index.yaml"
+  # links:
+  #   $ref: "../../components/links/index.yaml"
+  # callbacks:
+  #   $ref: "../../components/callbacks/index.yaml"
+
+security:
+  - bearerAuth: []

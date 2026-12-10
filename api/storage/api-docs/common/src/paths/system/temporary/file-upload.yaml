@@ -1,0 +1,51 @@
+post:
+  summary: Upload temporary file.
+  tags:
+    - FileUpload
+  operationId: uploadTemporaryFile
+  security: []
+  requestBody:
+    required: true
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          properties:
+            files[]:
+              type: array
+              items:
+                type: string
+                format: binary
+          required:
+            - files[]
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                properties:
+                  temporary_file_id:
+                    type: integer
+          example:
+            status: 200
+            message: Success.
+            result:
+              temporary_file_id: 1
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            $ref: "../../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            ParameterVerificationFailed:
+              $ref: "../../../api.yaml#/components/examples/response/ParameterVerificationFailed"

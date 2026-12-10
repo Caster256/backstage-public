@@ -57,7 +57,7 @@ info:
   version: 1.0.0
 
 servers:
-  - url: "{protocol}://{domain}/api"
+  - url: "{protocol}://{domain}/api/backstage"
     variables:
       protocol:
         default: https
@@ -69,3 +69,31 @@ tags:
   - name: Authentication
   - name: Role
   - name: User
+
+paths:
+  # Authentication
+  /auth/login:
+    $ref: "./paths/auth/login.yaml"
+
+components:
+  schemas:
+    $ref: "../../components/schemas/index.yaml"
+  examples:
+    $ref: "../../components/examples/index.yaml"
+  parameters:
+    $ref: "../../components/parameters/index.yaml"
+  responses:
+    $ref: "../../components/responses/index.yaml"
+  requestBodies:
+    $ref: "../../components/request-bodies/index.yaml"
+  securitySchemes:
+    $ref: "../../components/security-schemes/index.yaml"
+  headers:
+    $ref: "../../components/headers/index.yaml"
+  # links:
+  #   $ref: "../../components/links/index.yaml"
+  # callbacks:
+  #   $ref: "../../components/callbacks/index.yaml"
+
+security:
+  - bearerAuth: []

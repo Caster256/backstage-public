@@ -1,0 +1,341 @@
+Ok:
+  description: Ok.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 200
+        message: Success.
+Created:
+  description: Created.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 201
+        message: Created.
+NoContent:
+  description: No content.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 204
+        message: No content.
+BadRequest:
+  description: Bad request.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 400
+        message: Bad request.
+Unauthenticated:
+  description: Unauthenticated.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 401
+        message: Unauthenticated.
+Forbidden:
+  description: Forbidden.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 403
+        message: Forbidden.
+NotFound:
+  description: Not found.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 404
+        message: Not found.
+TooManyAttempts:
+  description: Too many attempts.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 429
+        message: Too many attempts.
+UnexpectedError:
+  description: Unexpected error.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 500
+        message: Unexpected error.
+ParameterVerificationFailed:
+  description: Parameter verification failed.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+          result:
+            type: object
+      example:
+        status: 1000
+        message: Parameter verification failed.
+        result:
+          account:
+            [
+              "The account must not be greater than 100 characters.",
+              "The account must be a valid email address.",
+            ]
+          captcha: ["The captcha field is required."]
+FileUploadFailed:
+  description: File upload failed.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 1002
+        message: File upload failed.
+FailedToSendEmail:
+  summary: "status: 1005"
+  value:
+    status: 1005
+    message: Failed to send email.
+DepartmentHeadsIsNotExist:
+  description: Department Heads is not exist.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 1014
+        message: Department Heads is not exist.
+DepartmentUserExists:
+  description: 該部門還有使用者
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4002
+        message: 該部門還有使用者，請先移除使用者後再刪除
+RoleExists:
+  description: Role already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4005
+        message: Role already exists.
+RoleUserExists:
+  description: Role user already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4006
+        message: Agency code already exists.
+EmployeeEntityExists:
+  description: Employee's entity already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4007
+        message: Employee's entity already exists.
+DateAlreadyExists:
+  description: Date already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4008
+        message: Date already exists.
+DepartmentAndPositionExists:
+  description: Department and position already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4009
+        message: Department and position already exists.
+UnitAlreadyExists:
+  description: Unit already exists.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 4010
+        message: Unit already exists.
+InvalidRefreshToken:
+  description: The refresh token is invalid or expired.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 5003
+        message: The refresh token is invalid or expired.
+RoleUserNotFound:
+  description: Role user not found.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 404
+        message: Facility Admin is not exist.
+EmployeeHireDateDoesNotExist:
+  description: Employee hire date does not exist.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 1016
+        message: "Employee hire date does not exist: Sharon Lee."
+PermissionDenied:
+  description: Permission denied.
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          status:
+            type: integer
+          message:
+            type: string
+      example:
+        status: 404
+        message: Permission denied.
+UserNotFound:
+  summary: "status: 7002"
+  value:
+    status: 7002
+    message: User not found.
