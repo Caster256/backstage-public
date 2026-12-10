@@ -56,7 +56,7 @@ class AuthController extends Controller
             $this->accessLogService->create(
                 attributes: [
                     'account' => $account,
-                    'ip' => $request->getClientIp(),
+                    'ip_address' => $request->getClientIp(),
                     'context' => [
                         'message' => $message,
                     ],
@@ -81,7 +81,7 @@ class AuthController extends Controller
                 $user,
                 [
                     'account' => $account,
-                    'ip' => $request->getClientIp(),
+                    'ip_address' => $request->getClientIp(),
                     'context' => [
                         'message' => $message,
                     ],
@@ -104,7 +104,7 @@ class AuthController extends Controller
             $user,
             [
                 'account' => $account,
-                'ip' => $request->getClientIp(),
+                'ip_address' => $request->getClientIp(),
                 'success' => true,
             ]
         );
