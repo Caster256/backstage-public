@@ -1,0 +1,26 @@
+post:
+  summary: Send OTP via email.
+  tags:
+    - Authentication
+  operationId: mfaSend
+  responses:
+    "200":
+      $ref: "../../../api.yaml#/components/responses/Ok"
+    "400":
+      description: Bad request.
+      content:
+        application/json:
+          schema:
+            $ref: "../../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            InvalidVerificationMethod:
+              $ref: "../../../api.yaml#/components/examples/response/InvalidVerificationMethod"
+    "500":
+      description: Unexpected error.
+      content:
+        application/json:
+          schema:
+            $ref: "../../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            FailedToSendEmail:
+              $ref: "../../../api.yaml#/components/examples/response/FailedToSendEmail"

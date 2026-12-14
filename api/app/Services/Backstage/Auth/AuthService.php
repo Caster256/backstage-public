@@ -60,6 +60,7 @@ class AuthService
 
         $user->loadMissing([
             'tokens',
+            'tokens.refreshToken',
         ]);
 
         // 註銷舊的 token

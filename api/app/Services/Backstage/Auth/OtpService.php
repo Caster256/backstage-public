@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Api\Auth;
+namespace App\Services\Backstage\Auth;
 
 use Illuminate\Cache\CacheManager;
 use Illuminate\Foundation\Auth\User;
@@ -36,7 +36,7 @@ class OtpService
         $totp = TOTP::create(...$data);
         $data['secret'] = $totp->getSecret();
 
-        $identifier = OtpService . phpget_class($user) . $user->getAuthIdentifier();
+        $identifier = get_class($user) . $user->getAuthIdentifier();
         $key = $this->getKey($identifier);
         $value = encrypt($data);
 
@@ -52,7 +52,7 @@ class OtpService
      */
     public function verify(User $user, string $otp) : bool
     {
-        $identifier = OtpService . phpget_class($user) . $user->getAuthIdentifier();
+        $identifier = get_class($user) . $user->getAuthIdentifier();
         $key = $this->getKey($identifier);
 
         if (! $this->cache->has($key)) {

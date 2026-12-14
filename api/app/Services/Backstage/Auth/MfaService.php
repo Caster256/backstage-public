@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Api\Auth;
+namespace App\Services\Backstage\Auth;
 
 class MfaService
 {

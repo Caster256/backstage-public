@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Enums\Passport\Scope;
 use App\Models\User;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 use Maatwebsite\Excel\Imports\HeadingRowFormatter;
@@ -25,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->configureRateLimiting();
+
         $this->configureSuperAdmin();
 
         $this->configureTelescope();
@@ -37,6 +42,37 @@ class AppServiceProvider extends ServiceProvider
 
         // 開發環境預防 N + 1
         Model::preventLazyLoading(!$this->app->isProduction());
+    }
+
+    /**
+     * 設定速率限制
+     */
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(1000)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('backstage_forgot_password', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limiter.backstage.forgot_password.interval'),
+                config('rate-limiter.backstage.forgot_password.max_attempts')
+            )->by($request->ip());
+        });
+
+        RateLimiter::for('backstage_send_email_verification', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limiter.backstage.send_email_verification.interval'),
+                config('rate-limiter.backstage.send_email_verification.max_attempts')
+            )->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('backstage_send_cell_phone_verification', function (Request $request) {
+            return Limit::perMinutes(
+                config('rate-limiter.backstage.send_cell_phone_verification.interval'),
+                config('rate-limiter.backstage.send_cell_phone_verification.max_attempts')
+            )->by($request->user()?->id ?: $request->ip());
+        });
     }
 
     /**

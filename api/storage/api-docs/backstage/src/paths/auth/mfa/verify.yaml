@@ -1,0 +1,54 @@
+post:
+  summary: Verify OTP.
+  tags:
+    - Authentication
+  operationId: mfaVerify
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            otp:
+              type: string
+          required:
+            - otp
+        example:
+          otp: "800726"
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                properties:
+                  identity:
+                    $ref: "../../../api.yaml#/components/schemas/Identity"
+          example:
+            status: 200
+            message: Success.
+            result:
+              identity:
+                token_type: Bearer
+                expires_in: 1800
+                access_token: "xxx"
+    "400":
+      description: Bad request.
+      content:
+        application/json:
+          schema:
+            $ref: "../../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            ParameterVerificationFailed:
+              $ref: "../../../api.yaml#/components/examples/response/ParameterVerificationFailed"
+            InvalidVerificationCode:
+              $ref: "../../../api.yaml#/components/examples/response/InvalidVerificationCode"

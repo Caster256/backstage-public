@@ -24,11 +24,8 @@ Route::prefix('/auth')->group(function () {
             // 發送 mail
             Route::post('/send', [Auth\MfaController::class, 'send']);
             // ->middleware(['throttle:1,1,mfa_send']);
+
             // 驗證 mfa
             Route::post('/verify', [Auth\MfaController::class, 'verify']);
         });
-
-    // 忘記密碼
-    Route::post('/password/forgot', [Auth\PasswordController::class, 'forgot'])
-        ->middleware(['throttle:backstage_forgot_password']);
 });

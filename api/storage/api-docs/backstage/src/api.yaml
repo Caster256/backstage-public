@@ -74,6 +74,10 @@ paths:
   # Authentication
   /auth/login:
     $ref: "./paths/auth/login.yaml"
+  /auth/mfa/send:
+    $ref: "./paths/auth/mfa/send.yaml"
+  /auth/mfa/verify:
+    $ref: "./paths/auth/mfa/verify.yaml"
 
 components:
   schemas:

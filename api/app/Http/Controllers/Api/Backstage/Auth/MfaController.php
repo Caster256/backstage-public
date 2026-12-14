@@ -7,10 +7,9 @@ use App\Enums\Passport\Scope;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Backstage\Auth\Mfa\VerifyRequest;
 use App\Notifications\Verification\VerifyNotification;
-use App\Services\Api\Instrument\Api\Auth\AuthService;
-use App\Services\Api\Instrument\Api\Auth\MfaService;
-use App\Services\Api\Instrument\Api\Auth\OtpService;
-use App\Services\Api\Instrument\Api\User\UserService;
+use App\Services\Backstage\Auth\AuthService;
+use App\Services\Backstage\Auth\MfaService;
+use App\Services\Backstage\Auth\OtpService;
 use App\Traits\Http\ApiResponseTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,10 +20,10 @@ class MfaController extends Controller
     use ApiResponseTrait;
 
     public function __construct(
-        private readonly MfaService $mfaService,
-        private readonly UserService $userService,
-        private readonly OtpService $otpService,
         private readonly AuthService $authService,
+        private readonly MfaService $mfaService,
+        private readonly OtpService $otpService,
+
     ) {}
 
     /**
