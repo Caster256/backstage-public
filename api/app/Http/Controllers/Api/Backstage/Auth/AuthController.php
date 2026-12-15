@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\Backstage\Auth;
 use App\Enums\Http\ResponseStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Backstage\Auth\LoginRequest;
-use App\Http\Resources\Api\Backstage\Auth\Login\UserResource;
+use App\Http\Responses\Backstage\Auth\Login\UserResponse;
 use App\Services\Backstage\Auth\AuthService;
 use App\Services\Backstage\Log\AccessLogService;
 use App\Services\Backstage\RateLimiter\RateLimiterService;
@@ -20,14 +20,10 @@ class AuthController extends Controller
     public function __construct(
         private readonly AuthService $authService,
         private readonly AccessLogService $accessLogService,
-    ) {
-    }
+    ) {}
 
     /**
      * 登入
-     *
-     * @param \App\Http\Requests\Api\Backstage\Auth\LoginRequest $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function login(LoginRequest $request): JsonResponse
     {
@@ -74,7 +70,7 @@ class AuthController extends Controller
         }
 
         // 登入失敗: 使用者被停用
-        if (!$user->is_enabled) {
+        if (! $user->is_enabled) {
             $message = ResponseStatus::USER_IS_DISABLED->message();
 
             $this->accessLogService->create(
@@ -112,7 +108,7 @@ class AuthController extends Controller
         return $this->okResponse([
             'mfa_enabled' => $mfaEnabled,
             'identity' => $loginResult,
-            'user' => UserResource::make($user),
+            'user' => UserResponse::make($user),
         ]);
     }
 }

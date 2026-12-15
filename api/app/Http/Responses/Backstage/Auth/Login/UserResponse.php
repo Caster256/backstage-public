@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Resources\Api\Backstage\Auth\Login;
+namespace App\Http\Responses\Backstage\Auth\Login;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class UserResource extends JsonResource
+class UserResponse extends JsonResource
 {
     /**
      * Transform the resource into an array.

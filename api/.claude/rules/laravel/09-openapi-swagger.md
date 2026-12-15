@@ -1,10 +1,10 @@
 ---
 paths:
   - "storage/api-docs/**"
-  - "routes/api.php"
+  - "routes/api/**/*.php"
   - "app/Http/Controllers/**/*.php"
   - "app/Http/Requests/**/*.php"
-  - "app/Http/Resources/**/*.php"
+  - "app/Http/Responses/**/*.php"
 ---
 
 # OpenAPI and Swagger Documentation Guidelines
@@ -28,23 +28,34 @@ Follow the established directory structure:
 ```text
 storage/
 └── api-docs/
-    └── src/
-        ├── api.yaml
-        ├── paths/
+    ├── backstage/              # routes/api/backstage
+    │   ├── src/
+    │   │   ├── api.yaml        # entry point
+    │   │   └── paths/          # e.g. paths/auth/
+    │   └── dist/api.yaml       # bundled output
+    ├── common/                 # routes/api/common
+    │   ├── src/
+    │   │   ├── api.yaml
+    │   │   └── paths/          # e.g. paths/captcha/, paths/system/
+    │   └── dist/api.yaml
+    └── components/             # shared by both documents
         ├── schemas/
         ├── parameters/
+        ├── request-bodies/
         ├── responses/
-        └── security/
+        ├── headers/
+        ├── examples/
+        ├── links/
+        ├── callbacks/
+        └── security-schemes/
 ```
 
 ### File Organization
 
-- Use `../../../storage/api-docs/backstage/src` as the OpenAPI entry point.
-- Organize endpoint definitions under `paths/`.
-- Organize reusable data structures under `schemas/`.
-- Place shared parameters under `parameters/`.
-- Place reusable responses under `responses/`.
-- Place reusable security definitions under `security/`.
+- Each API group (`backstage`, `common`) has its own entry point at `storage/api-docs/<group>/src/api.yaml`.
+- Organize endpoint definitions under `<group>/src/paths/`, mirroring the route prefix.
+- Place reusable components (schemas, parameters, request bodies, responses, security schemes) under `storage/api-docs/components/`.
+- When an endpoint's `result` is produced by a Response class (`app/Http/Responses/`), define a matching schema under `components/schemas/` and keep it in sync with the class's `toArray()`.
 - Follow the existing structure when adding new documentation files.
 - Create additional directories only when they improve maintainability.
 
@@ -122,15 +133,15 @@ For this project, follow the established response format:
 
 ```json
 {
-  "status": true,
-  "message": "Success",
+  "status": 200,
+  "message": "OK",
   "result": {}
 }
 ```
 
-- `status`: Indicates the application-level operation result.
-- `message`: Provides a human-readable message.
-- `result`: Contains the response data.
+- `status`: Integer `App\Enums\Http\ResponseStatus` value indicating the application-level result.
+- `message`: Human-readable message from `ResponseStatus::message()`.
+- `result`: The response data. Omitted when there is none. Not wrapped in a `data` key, even when the data comes from a Response class.
 
 The actual `result` structure depends on the endpoint.
 
@@ -214,7 +225,7 @@ Use the project's configured command (for example, a `package.json` script) when
 The general bundling command is:
 
 ```bash
-npx swagger-cli bundle storage/api-docs/src/api.yaml --outfile <output-path> --type yaml
+npx swagger-cli bundle storage/api-docs/<group>/src/api.yaml --outfile storage/api-docs/<group>/dist/api.yaml --type yaml
 ```
 
 - Without `--outfile`, the bundled result is only printed to standard output.

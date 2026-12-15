@@ -11,21 +11,22 @@
   - Role and permission management
   - Login history
   - A setting that enables or disables multi-database mode. When enabled, tenant management is added.
-- Current Development Stage: Initial setup. `api/` is a Laravel 13 skeleton with the default `User` model and migrations, plus traits under `app/Traits/` (see section 6). `backstage/` is empty.
+- Current Development Stage: Early development. `api/` has login, MFA (email OTP), captcha, and temporary file upload endpoints, plus models and migrations for users, roles/permissions, menus, access logs, audits, and tenants. `backstage/` is empty.
 
 Do not assume project requirements or functionality that have not been explicitly defined.
 
 ## 2. Technology Stack
 
-Versions below were read from `composer.json`, `composer.lock`, and `package.json` on 2026-11-27.
+Versions below were read from `composer show --direct` and `package.json` on 2026-12-15.
 
 - Programming Languages: PHP (`^8.3` required; local CLI is 8.5), JavaScript
-- Frameworks: Laravel `^13.17` (installed 13.44.1)
+- Frameworks: Laravel `^13.17` (installed 13.45.0)
 - Runtime Environments: PHP 8.5 (Laragon), Node.js 20
-- Databases: MySQL 8.4 (local Laragon), database `backstage_public`. The database has not been created yet, and no migrations have been run.
+- Databases: MySQL 8.4 (local Laragon), database `backstage_public`. Migration status not verified (MySQL was not running on 2026-12-15).
 - Frontend Technologies: `api/` ships Vite 8 + Tailwind CSS 4 (Laravel default). Admin frontend in `backstage/`: Vue 3
 - Backend Technologies: Laravel; database-backed session, cache, and queue drivers (local defaults)
-- Authentication: Laravel Passport, personal access tokens. Passport is not installed yet.
+- Authentication: Laravel Passport 13, personal access tokens with scopes (`App\Enums\Passport\Scope`: `mfa` before OTP verification, `all` after)
+- Main packages: `spatie/laravel-permission`, `spatie/laravel-medialibrary`, `spatie/laravel-query-builder`, `spatie/laravel-json-api-paginate`, `spatie/laravel-backup`, `spatie/laravel-ciphersweet`, `owen-it/laravel-auditing`, `wildside/userstamps`, `kalnoy/nestedset`, `mews/captcha`, `spomky-labs/otphp`, `maatwebsite/excel`, `intervention/image`, `darkaonline/l5-swagger`, `laravel/telescope`
 - Third-Party Services: None configured. Mail uses the `log` driver locally.
 - Development Tools:
   - Testing: Pest 5 (`pestphp/pest`, `pestphp/pest-plugin-laravel`), Mockery
@@ -78,10 +79,17 @@ Before creating new files or directories, inspect the existing project structure
 ## 6. Project-Specific Conventions
 
 - Preferred Laravel package vendor: Spatie (see `laravel/01-laravel-conventions.md`)
-- API response format: Use `App\Traits\Http\ApiResponseTrait` in controllers. JSON body: `{ "status": <ResponseStatus>, "message": "<string>", "result": <data, omitted when null> }`, with the matching HTTP status code. Helpers: `okResponse`, `createdResponse`, `noContentResponse`, `badRequestResponse`, `unauthenticatedResponse`, `forbiddenResponse`, `notFoundResponse`, `tooManyAttemptsResponse`, `unexpectedErrorResponse`, `badGatewayResponse`. `noContentResponse` and `tooManyAttemptsResponse` return no body.
-  - Known gap: the trait depends on `App\Enums\Http\ResponseStatus` (with a `message()` method), which does not exist yet. It must be created before the trait is used.
-- `app/Traits/`: Traits copied in from another project. Some are domain-specific (for example facility, consumable stock, job dispatch, and SQL Server triggers). Check each one's dependencies and relevance before using it.
-- Naming, module boundaries, and other conventions: TBD — follow Laravel defaults and `.claude/rules/` until defined
+- API response format: Use `App\Traits\Http\ApiResponseTrait` in controllers. JSON body: `{ "status": <ResponseStatus int>, "message": "<string>", "result": <data, omitted when null> }`, with the matching HTTP status code. `status` and `message` come from `App\Enums\Http\ResponseStatus`. Helpers: `okResponse`, `createdResponse`, `noContentResponse`, `badRequestResponse`, `unauthenticatedResponse`, `forbiddenResponse`, `notFoundResponse`, `tooManyAttemptsResponse`, `unexpectedErrorResponse`, `badGatewayResponse`; use `apiResponse()` for business statuses (for example `ResponseStatus::INVALID_USER`). `noContentResponse` and `tooManyAttemptsResponse` return no body.
+- API response data: Simple scalar data is passed to the response helpers as a plain array. Everything else (models, collections, pagination, nested or transformed data) is organized by a Response class in `app/Http/Responses/{Backstage,Common}/` (extending Laravel's `JsonResource`), then passed to `okResponse()` and the other helpers. See `laravel/06-api-responses.md`.
+- Code organization: API code is grouped by route group (`Backstage`, `Common`) and then by feature, using the same path in each layer:
+  - Routes: `routes/api/<group>/<group>.php`
+  - Controllers: `App\Http\Controllers\Api\<Group>\<Feature>\`
+  - Form Requests: `App\Http\Requests\Api\<Group>\<Feature>\`
+  - Response classes: `App\Http\Responses\<Group>\<Feature>\<Action>\`
+  - Services: `App\Services\<Group>\<Feature>\`
+  - OpenAPI docs: `storage/api-docs/<group>/src/paths/<feature>/`
+- `app/Traits/`: Traits copied in from another project. Some are domain-specific (for example facility database switching). Check each one's dependencies and relevance before using it.
+- Other naming and module boundary conventions: follow Laravel defaults and `.claude/rules/` until defined
 
 These conventions should reflect actual project decisions, not generic assumptions.
 
