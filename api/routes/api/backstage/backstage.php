@@ -29,3 +29,10 @@ Route::prefix('/auth')->group(function () {
             Route::post('/verify', [Auth\MfaController::class, 'verify']);
         });
 });
+
+Route::middleware([
+    "scopes:$all",
+    'auth:api',
+])
+    ->group(function () {
+    });
