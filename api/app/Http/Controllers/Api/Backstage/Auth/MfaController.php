@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\Backstage\Auth;
 use App\Enums\Http\ResponseStatus;
 use App\Enums\Passport\Scope;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\Backstage\Auth\Mfa\VerifyRequest;
+use App\Http\Requests\Backstage\Auth\Mfa\VerifyRequest;
 use App\Notifications\Verification\VerifyNotification;
 use App\Services\Backstage\Auth\AuthService;
 use App\Services\Backstage\Auth\MfaService;
@@ -28,15 +28,12 @@ class MfaController extends Controller
 
     /**
      * Send OTP via email.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function send(Request $request): JsonResponse
     {
         $user = $request->user();
 
-        if (!$this->mfaService->isEnabled()) {
+        if (! $this->mfaService->isEnabled()) {
             return $this->okResponse();
         }
 
@@ -54,9 +51,6 @@ class MfaController extends Controller
 
     /**
      * Verify OTP.
-     *
-     * @param \App\Http\Requests\Api\Backstage\Auth\Mfa\VerifyRequest $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function verify(VerifyRequest $request): JsonResponse
     {
@@ -67,7 +61,7 @@ class MfaController extends Controller
             $validated = $request->safe();
 
             // otp 驗證失敗
-            if (!$this->otpService->verify($user, $validated['otp'])) {
+            if (! $this->otpService->verify($user, $validated['otp'])) {
                 return $this->apiResponse(
                     ResponseStatus::INVALID_OTP,
                     ResponseStatus::INVALID_OTP->message(),

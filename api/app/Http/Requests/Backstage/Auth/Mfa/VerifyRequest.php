@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Api\Backstage\Auth\Mfa;
+namespace App\Http\Requests\Backstage\Auth\Mfa;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;

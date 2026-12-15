@@ -84,7 +84,7 @@ Before creating new files or directories, inspect the existing project structure
 - Code organization: API code is grouped by route group (`Backstage`, `Common`) and then by feature, using the same path in each layer:
   - Routes: `routes/api/<group>/<group>.php`
   - Controllers: `App\Http\Controllers\Api\<Group>\<Feature>\`
-  - Form Requests: `App\Http\Requests\Api\<Group>\<Feature>\`
+  - Form Requests: `App\Http\Requests\<Group>\<Feature>\`
   - Response classes: `App\Http\Responses\<Group>\<Feature>\<Action>\`
   - Services: `App\Services\<Group>\<Feature>\`
   - OpenAPI docs: `storage/api-docs/<group>/src/paths/<feature>/`

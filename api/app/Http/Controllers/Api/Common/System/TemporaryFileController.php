@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api\Common\System;
 
-
-use App\Models\TemporaryFile;
-use Illuminate\Http\UploadedFile;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\Common\System\Temporary\File\UploadRequest;
+use App\Http\Requests\Common\System\Temporary\File\UploadRequest;
+use App\Models\TemporaryFile;
 use App\Services\Api\System\Temporary\FileService;
 use App\Traits\Http\ApiResponseTrait;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\UploadedFile;
 
 class TemporaryFileController extends Controller
 {
@@ -22,9 +21,7 @@ class TemporaryFileController extends Controller
     /**
      * Upload files.
      *
-     * @param \App\Http\Requests\Api\Common\System\Temporary\File\UploadRequest $request
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function upload(UploadRequest $request): JsonResponse
@@ -41,8 +38,8 @@ class TemporaryFileController extends Controller
     {
         $temporaryFile = TemporaryFile::create();
         $temporaryFile->addMedia($file)
-                      //->preservingOriginal() //保留原始檔案
-                      ->toMediaCollection('temporary');
+                      // ->preservingOriginal() //保留原始檔案
+            ->toMediaCollection('temporary');
 
         return $temporaryFile;
     }

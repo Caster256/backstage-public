@@ -31,6 +31,29 @@ paths:
 - Do not place business operations, database mutations, or unrelated application logic inside Form Request classes.
 - Do not assume that Form Request authorization replaces resource-level authorization in Policies or other appropriate mechanisms.
 
+### Location and naming
+
+Form Requests live in `app/Http/Requests/`, split by API group first, the same way as Response classes (`laravel/06-api-responses.md`):
+
+```text
+app/Http/Requests/
+├── Backstage/   # used by App\Http\Controllers\Api\Backstage\*
+└── Common/      # used by App\Http\Controllers\Api\Common\*
+```
+
+- Below the group, mirror the controller's feature path:
+  - Controller: `App\Http\Controllers\Api\Backstage\Auth\AuthController` (`login`)
+  - Form Request: `App\Http\Requests\Backstage\Auth\LoginRequest`
+  - Controller: `App\Http\Controllers\Api\Backstage\Auth\MfaController` (`verify`)
+  - Form Request: `App\Http\Requests\Backstage\Auth\Mfa\VerifyRequest`
+- Name classes `<Action>Request`, for example `LoginRequest`, `StoreRequest`, `UpdateRequest`.
+- Do not share a Form Request between `Backstage` and `Common`. If both groups need the same rules, create one in each group.
+- Create them with the generator, passing the full class name:
+
+  ```bash
+  php artisan make:request "App\Http\Requests\Backstage\Auth\LoginRequest" --no-interaction
+  ```
+
 ## 3. Validation Rules
 
 - Use Laravel's built-in validation rules whenever possible.

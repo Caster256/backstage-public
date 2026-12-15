@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Backstage\Auth;
 
 use App\Enums\Http\ResponseStatus;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\Backstage\Auth\LoginRequest;
+use App\Http\Requests\Backstage\Auth\LoginRequest;
 use App\Http\Responses\Backstage\Auth\Login\UserResponse;
 use App\Services\Backstage\Auth\AuthService;
 use App\Services\Backstage\Log\AccessLogService;
