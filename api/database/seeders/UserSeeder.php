@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $account = 'super@admin.example.com';
+        $account = config('auth.super_admin.account');
 
         if (User::where('account', $account)->exists()) {
             return;
@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
             // 新增使用者
             $user = User::query()->create([
                 'account' => $account,
-                're486' => 'WJ!Z76JP',
+                're486' => config('auth.super_admin.re486'),
                 'name' => 'Super Admin',
                 'gender' => Gender::OTHER,
                 'enable_date' => now()->toDateString(),

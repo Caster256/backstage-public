@@ -120,4 +120,9 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    'super_admin' => [
+        'account' => env('SUPER_ADMIN_ACCOUNT', 'super.admin@example.com'),
+        'rm486' => env('SUPER_ADMIN_RM486', 'WJ!Z76JP')
+    ],
+
 ];

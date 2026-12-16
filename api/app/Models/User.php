@@ -209,15 +209,17 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
      */
     public function findEmailForNotification(Notification $notification) : ?string
     {
-        return $this
-            ->communications()
-            ->where('method', CommunicationMethod::EMAIL)
-            ->primary()
-            ->when(! $notification instanceof VerifyNotification, function ($query) {
-                $query->verified();
-            })
-            ->first()
-            ?->identifier ?? $this->account;
+        return $this->account;
+
+        // return $this
+        //     ->communications()
+        //     ->where('method', CommunicationMethod::EMAIL)
+        //     ->primary()
+        //     ->when(! $notification instanceof VerifyNotification, function ($query) {
+        //         $query->verified();
+        //     })
+        //     ->first()
+        //     ?->identifier ?? $this->account;
     }
 
     /**
