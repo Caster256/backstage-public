@@ -52,3 +52,16 @@ post:
               $ref: "../../../api.yaml#/components/examples/response/ParameterVerificationFailed"
             InvalidVerificationCode:
               $ref: "../../../api.yaml#/components/examples/response/InvalidVerificationCode"
+    "403":
+      description: Forbidden. The user is disabled, not yet active or expired.
+      content:
+        application/json:
+          schema:
+            $ref: "../../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            UserIsDisabled:
+              $ref: "../../../api.yaml#/components/examples/response/UserIsDisabled"
+            UserIsNotYetActive:
+              $ref: "../../../api.yaml#/components/examples/response/UserIsNotYetActive"
+            UserIsExpired:
+              $ref: "../../../api.yaml#/components/examples/response/UserIsExpired"

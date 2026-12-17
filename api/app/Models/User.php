@@ -11,6 +11,7 @@ use App\Traits\Database\Eloquent\HasCrossDatabaseRelationshipsTrait;
 use App\Traits\Notifications\NotifiableTrait;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -237,6 +238,35 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
         }
 
         return [$email => $this->name];
+    }
+
+    /**
+     * scope a query to search
+     *
+     * 模糊搜尋帳號、姓名、性別、生日，符合任一關鍵字的任一欄位即可。
+     * name 為加密欄位無法模糊搜尋，改用 name_sortable。
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param string ...$values
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeSearch(Builder $query, string ...$values): Builder
+    {
+        $keywords = collect($values)->filter(fn (string $value) => filled($value));
+
+        return $query->where(function (Builder $query) use ($keywords) {
+            foreach ($keywords as $keyword) {
+                // 跳脫 LIKE 的萬用字元
+                $escaped = addcslashes($keyword, '%_\\');
+                $birth = str_replace('/', '-', $escaped);
+
+                $query
+                    ->orWhere('account', 'LIKE', "%{$escaped}%")
+                    ->orWhere('name_sortable', 'LIKE', "%{$escaped}%")
+                    ->orWhere('birth', 'LIKE', "%{$birth}%")
+                    ->orWhereIn('gender', Gender::searchValue($keyword));
+            }
+        });
     }
 
     /**

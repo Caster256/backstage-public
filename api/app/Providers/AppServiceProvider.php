@@ -91,16 +91,19 @@ class AppServiceProvider extends ServiceProvider
                 return true;
             }
 
-            $user->loadMissing([
-                'tenantUsers',
-            ]);
+            // TODO: User 加上 tenantUsers 關聯後再啟用租戶管理員的判斷
+            // $user->loadMissing([
+            //     'tenantUsers',
+            // ]);
 
-            $isAdmin = $user->tenantUsers
-                ->where('is_admin', true)
-                ->where('tenant_id', $user->current_tenant_id)
-                ->isNotEmpty();
+            // $isAdmin = $user->tenantUsers
+            //     ->where('is_admin', true)
+            //     ->where('tenant_id', $user->current_tenant_id)
+            //     ->isNotEmpty();
 
-            return $isAdmin ? true : null;
+            // return $isAdmin ? true : null;
+
+            return null;
         });
     }
 

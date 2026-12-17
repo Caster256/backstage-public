@@ -80,6 +80,38 @@ PutFiles:
       type: array
       items:
         type: integer
+UserDetail:
+  type: object
+  properties:
+    id:
+      type: integer
+    account:
+      type: string
+      format: email
+    name:
+      type: string
+    gender:
+      description: null when not set
+      oneOf:
+        - $ref: "#/IntEnum"
+        - type: "null"
+    birth:
+      type: ["string", "null"]
+      format: date
+    enable_date:
+      description: the first day the user can log in
+      type: ["string", "null"]
+      format: date
+    disable_date:
+      description: the last day the user can log in
+      type: ["string", "null"]
+      format: date
+    is_enabled:
+      type: boolean
+    is_super_admin:
+      type: boolean
+    remark:
+      type: ["string", "null"]
 SingleMedia:
   $ref: "./media/file.yaml"
 PluralMedia:

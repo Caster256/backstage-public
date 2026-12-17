@@ -105,6 +105,10 @@ post:
           examples:
             UserIsDisabled:
               $ref: "../../api.yaml#/components/examples/response/UserIsDisabled"
+            UserIsNotYetActive:
+              $ref: "../../api.yaml#/components/examples/response/UserIsNotYetActive"
+            UserIsExpired:
+              $ref: "../../api.yaml#/components/examples/response/UserIsExpired"
     "404":
       description: Not found.
       content:

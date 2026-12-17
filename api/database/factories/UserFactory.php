@@ -2,10 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Enums\Common\Gender;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<User>
@@ -25,21 +25,34 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'account' => fake()->unique()->safeEmail(),
+            're486' => static::$password ??= Hash::make('password'),
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'gender' => fake()->randomElement(Gender::cases()),
+            'birth' => fake()->date(),
+            'is_enabled' => true,
+            'is_super_admin' => false,
+            'name_sortable' => fn (array $attributes) => $attributes['name'],
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Indicate that the user is a super admin.
      */
-    public function unverified(): static
+    public function superAdmin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'is_super_admin' => true,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is disabled.
+     */
+    public function disabled(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_enabled' => false,
         ]);
     }
 }

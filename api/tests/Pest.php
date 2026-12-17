@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 /*
@@ -15,7 +15,9 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    // 測試與開發共用 .env 的資料庫，只能使用 DatabaseTransactions。
+    // 不可使用 RefreshDatabase、DatabaseMigrations 或 DatabaseTruncation，會清空現有資料。
+    ->use(DatabaseTransactions::class)
     ->in('Feature');
 
 /*

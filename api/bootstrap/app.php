@@ -1,12 +1,14 @@
 <?php
 
 use App\Exceptions\ApiHttpException;
+use App\Exceptions\Handler;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\FacilityDatabaseSwitcher;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TeamsPermission;
 use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
@@ -25,7 +27,7 @@ use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         using: function () {
             Route::middleware('web')
@@ -80,3 +82,8 @@ return Application::configure(basePath: dirname(__DIR__))
             ], $e->getStatusCode());
         });
     })->create();
+
+// 使用專案的例外處理器，統一 API 錯誤回應格式
+$app->singleton(ExceptionHandler::class, Handler::class);
+
+return $app;

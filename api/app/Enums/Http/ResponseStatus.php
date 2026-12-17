@@ -21,6 +21,8 @@ enum ResponseStatus: int
     case FAILED_TO_SEND_SMS = 1004;
     case FAILED_TO_SEND_EMAIL = 1005;
     case USER_IS_DISABLED = 1017;
+    case USER_IS_NOT_YET_ACTIVE = 1027;
+    case USER_IS_EXPIRED = 1028;
 
     case INVALID_USER = 5005;
     case INVALID_OTP = 5006;
@@ -50,6 +52,8 @@ enum ResponseStatus: int
             self::FAILED_TO_SEND_SMS => 'Failed to send SMS.',
             self::FAILED_TO_SEND_EMAIL => 'Failed to send email.',
             self::USER_IS_DISABLED  => 'User is disabled.',
+            self::USER_IS_NOT_YET_ACTIVE => 'User is not yet active.',
+            self::USER_IS_EXPIRED => 'User has expired.',
             self::INVALID_USER => 'Invalid user account or password.',
             self::INVALID_OTP => 'The OTP is invalid or expired.',
         };

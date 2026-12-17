@@ -43,38 +43,15 @@ class AuthController extends Controller
         $loginRateLimiter->incrementAttempts();
 
         $mfaEnabled = config('mfa.enabled');
-        [$user, $loginResult] = $this->authService->login($validated, $mfaEnabled);
+        [$user, $loginResult, $failureStatus] = $this->authService->login($validated, $mfaEnabled);
 
-        // 登入失敗: 帳號或密碼錯誤
-        if ($loginResult->isEmpty() || $loginResult->has('error')) {
-            $message = ResponseStatus::INVALID_USER->message();
-
-            $this->accessLogService->create(
-                attributes: [
-                    'account' => $account,
-                    'ip_address' => $request->getClientIp(),
-                    'context' => [
-                        'message' => $message,
-                    ],
-                    'success' => false,
-                ]
-            );
-
-            return $this->apiResponse(
-                ResponseStatus::INVALID_USER,
-                $message,
-                null,
-                Response::HTTP_NOT_FOUND,
-                $loginRateLimiter->getHeaders(),
-            );
-        }
-
-        // 登入失敗: 使用者被停用
-        if (! $user->is_enabled) {
-            $message = ResponseStatus::USER_IS_DISABLED->message();
+        // 登入失敗: 帳號或密碼錯誤、使用者被停用、未到啟用日期、已過終止日期
+        if (! is_null($failureStatus)) {
+            $isInvalidUser = $failureStatus === ResponseStatus::INVALID_USER;
+            $message = $failureStatus->message();
 
             $this->accessLogService->create(
-                $user,
+                $isInvalidUser ? null : $user,
                 [
                     'account' => $account,
                     'ip_address' => $request->getClientIp(),
@@ -86,10 +63,10 @@ class AuthController extends Controller
             );
 
             return $this->apiResponse(
-                ResponseStatus::USER_IS_DISABLED,
+                $failureStatus,
                 $message,
                 null,
-                Response::HTTP_FORBIDDEN,
+                $isInvalidUser ? Response::HTTP_NOT_FOUND : Response::HTTP_FORBIDDEN,
                 $loginRateLimiter->getHeaders(),
             );
         }

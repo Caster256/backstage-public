@@ -1,0 +1,212 @@
+get:
+  summary: Get a user.
+  description: Requires the `view backstage menu user` permission.
+  tags:
+    - User
+  operationId: getUser
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/User"
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/UserDetail"
+          example:
+            status: 200
+            message: Success.
+            result:
+              id: 2
+              account: test@example.com
+              name: 王小明
+              gender:
+                key: 0
+                name: 男性
+              birth: "1990-05-20"
+              enable_date: "2026-01-01"
+              disable_date: null
+              is_enabled: true
+              is_super_admin: false
+              remark: null
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.
+put:
+  summary: Update a user.
+  description: Requires the `update user` permission. Only a super admin can update a super admin.
+  tags:
+    - User
+  operationId: updateUser
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/User"
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            account:
+              description: unique email
+              type: string
+              format: email
+              maxLength: 100
+            password:
+              description: leave empty to keep the current password, changing it revokes the user's tokens
+              type: ["string", "null"]
+              format: password
+              minLength: 8
+            name:
+              type: string
+              maxLength: 255
+            gender:
+              description: |
+                - 0: male
+                - 1: female
+                - 2: other
+              type: ["integer", "null"]
+              enum: [0, 1, 2, null]
+            birth:
+              description: must not be in the future
+              type: ["string", "null"]
+              format: date
+            enable_date:
+              description: "the first day the user can log in (must be sent together with the other date)"
+              type: ["string", "null"]
+              format: date
+            disable_date:
+              description: "the last day the user can log in, must not be before enable_date (must be sent together with the other date)"
+              type: ["string", "null"]
+              format: date
+            is_enabled:
+              description: "whether the user is enabled, disabling the user revokes the user's tokens"
+              type: boolean
+            is_super_admin:
+              description: only a super admin can send this field
+              type: boolean
+            remark:
+              type: ["string", "null"]
+              maxLength: 10000
+          required:
+            - account
+            - name
+        example:
+          account: test@example.com
+          name: 王小明
+          gender: 0
+          birth: "1990-05-20"
+          enable_date: "2026-01-01"
+          disable_date: null
+          is_enabled: true
+          remark: null
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/UserDetail"
+          example:
+            status: 200
+            message: Success.
+            result:
+              id: 2
+              account: test@example.com
+              name: 王小明
+              gender:
+                key: 0
+                name: 男性
+              birth: "1990-05-20"
+              enable_date: "2026-01-01"
+              disable_date: null
+              is_enabled: true
+              is_super_admin: false
+              remark: null
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+          example:
+            status: 1000
+            message: Parameter verification failed.
+            result:
+              account: ["The account has already been taken."]

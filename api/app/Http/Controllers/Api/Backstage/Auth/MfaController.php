@@ -56,6 +56,18 @@ class MfaController extends Controller
     {
         $user = $request->user();
 
+        // 使用者被停用、未到啟用日期、已過終止日期
+        $restriction = $this->authService->findLoginRestriction($user);
+
+        if (! is_null($restriction)) {
+            return $this->apiResponse(
+                $restriction,
+                $restriction->message(),
+                null,
+                Response::HTTP_FORBIDDEN
+            );
+        }
+
         // 啟用 MFA
         if ($this->mfaService->isEnabled()) {
             $validated = $request->safe();

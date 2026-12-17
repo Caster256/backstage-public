@@ -78,6 +78,11 @@ paths:
     $ref: "./paths/auth/mfa/send.yaml"
   /auth/mfa/verify:
     $ref: "./paths/auth/mfa/verify.yaml"
+  # User
+  /users:
+    $ref: "./paths/users/users.yaml"
+  /users/{user}:
+    $ref: "./paths/users/user.yaml"
 
 components:
   schemas:

@@ -88,6 +88,16 @@ UserIsDisabled:
   value:
     status: 1017
     message: User is disabled.
+UserIsNotYetActive:
+  summary: "status: 1027"
+  value:
+    status: 1027
+    message: User is not yet active.
+UserIsExpired:
+  summary: "status: 1028"
+  value:
+    status: 1028
+    message: User has expired.
 UserEntityOnlyOneLeft:
   summary: "status: 1019"
   value:
