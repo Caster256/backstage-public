@@ -1,6 +1,10 @@
 <?php
 
+use App\Enums\Passport\Scope;
+use App\Models\Permission;
+use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Laravel\Passport\Passport;
 use Tests\TestCase;
 
 /*
@@ -49,4 +53,43 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * 以超級管理員的身分登入
+ */
+function actingAsSuperAdmin(): User
+{
+    $user = User::factory()->superAdmin()->create();
+    Passport::actingAs($user, [Scope::ALL->value]);
+
+    return $user;
+}
+
+/**
+ * 以只有指定權限的使用者身分登入
+ */
+function actingAsUserWithPermission(string ...$permissions): User
+{
+    $user = User::factory()->create();
+    setPermissionsTeamId(1);
+
+    foreach ($permissions as $permission) {
+        $user->givePermissionTo(Permission::findOrCreate($permission, 'api'));
+    }
+
+    Passport::actingAs($user, [Scope::ALL->value]);
+
+    return $user;
+}
+
+/**
+ * 依名稱取得 seeder 建立的權限 id
+ */
+function permissionId(string $name): int
+{
+    return Permission::query()
+        ->where('guard_name', 'api')
+        ->where('name', $name)
+        ->value('id');
 }

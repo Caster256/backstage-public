@@ -1,0 +1,235 @@
+get:
+  summary: List roles.
+  description: |
+    Requires the `view backstage menu role` permission. Returns 10 roles per page.
+  tags:
+    - Role
+  operationId: listRoles
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/Page"
+    - in: query
+      name: filter
+      schema:
+        type: object
+        properties:
+          search:
+            type: string
+            maxLength: 255
+      style: deepObject
+      explode: true
+      allowReserved: true
+      description: |
+        Fuzzy search on name and code.
+        Separate several keywords with a comma to match any of them.
+    - in: query
+      name: sort
+      schema:
+        type: array
+        items:
+          type: string
+          enum: [name, -name, code, -code, is_enabled, -is_enabled]
+      style: form
+      explode: false
+      description: Prefix a field with `-` to sort in descending order. Newest roles come first by default.
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        code:
+                          type: string
+                        is_enabled:
+                          type: boolean
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                      per_page:
+                        type: integer
+                      total:
+                        type: integer
+                      last_page:
+                        type: integer
+          example:
+            status: 200
+            message: Success.
+            result:
+              data:
+                - id: 1
+                  name: 系統管理員
+                  code: ADMIN
+                  is_enabled: true
+              meta:
+                current_page: 1
+                per_page: 10
+                total: 1
+                last_page: 1
+    "400":
+      description: Bad request. The sort or filter field is not allowed.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 400
+            message: Bad request.
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+          example:
+            status: 1000
+            message: Parameter verification failed.
+            result:
+              page.number: ["The page.number field must be at least 1."]
+post:
+  summary: Create a role.
+  description: |
+    Requires the `create role` permission. The role is created without a tenant (`tenant_id` is null)
+    and with the `api` guard; neither can be set by the client.
+
+    Get the permissions that can be bound from `GET /permissions`. When any permission of a group is
+    selected, `permission_ids` must also include the `view` permission of that group and of all of its
+    parent groups.
+  tags:
+    - Role
+  operationId: createRole
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../api.yaml#/components/schemas/RoleInput"
+        example:
+          name: 系統管理員
+          code: ADMIN
+          remarks: null
+          is_enabled: true
+          permission_ids: [1, 2, 5, 7]
+  responses:
+    "201":
+      description: Created.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/RoleDetail"
+          example:
+            status: 201
+            message: Created.
+            result:
+              id: 1
+              name: 系統管理員
+              code: ADMIN
+              remarks: null
+              is_enabled: true
+              permission_ids: [1, 2, 5, 7]
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+          examples:
+            Duplicate:
+              summary: name already used
+              value:
+                status: 1000
+                message: Parameter verification failed.
+                result:
+                  name: ["The name has already been taken."]
+            MissingView:
+              summary: view permission missing
+              value:
+                status: 1000
+                message: Parameter verification failed.
+                result:
+                  permission_ids:
+                    - The permission ids field must include the view permission of 角色管理.
+

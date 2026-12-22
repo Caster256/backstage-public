@@ -3,7 +3,6 @@
 use App\Enums\Common\Gender;
 use App\Enums\Http\ResponseStatus;
 use App\Enums\Passport\Scope;
-use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -14,24 +13,6 @@ use function Pest\Laravel\assertDatabaseMissing;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\putJson;
-
-function actingAsSuperAdmin(): User
-{
-    $user = User::factory()->superAdmin()->create();
-    Passport::actingAs($user, [Scope::ALL->value]);
-
-    return $user;
-}
-
-function actingAsUserWithPermission(string $permission): User
-{
-    $user = User::factory()->create();
-    setPermissionsTeamId(1);
-    $user->givePermissionTo(Permission::findOrCreate($permission, 'api'));
-    Passport::actingAs($user, [Scope::ALL->value]);
-
-    return $user;
-}
 
 /**
  * @return array<string, mixed>

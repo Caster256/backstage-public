@@ -1,0 +1,202 @@
+get:
+  summary: Get a role.
+  description: Requires the `view backstage menu role` permission.
+  tags:
+    - Role
+  operationId: getRole
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/Role"
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/RoleDetail"
+          example:
+            status: 200
+            message: Success.
+            result:
+              id: 1
+              name: 系統管理員
+              code: ADMIN
+              remarks: null
+              is_enabled: true
+              permission_ids: [1, 2, 5, 7]
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.
+put:
+  summary: Update a role.
+  description: |
+    Requires the `update role` permission. `permission_ids` replaces all permissions of the role and
+    follows the same view permission rule as creating a role.
+  tags:
+    - Role
+  operationId: updateRole
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/Role"
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../api.yaml#/components/schemas/RoleInput"
+        example:
+          name: 系統管理員
+          code: ADMIN
+          remarks: 可管理角色
+          is_enabled: true
+          permission_ids: [1, 2, 5, 7, 9]
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/RoleDetail"
+          example:
+            status: 200
+            message: Success.
+            result:
+              id: 1
+              name: 系統管理員
+              code: ADMIN
+              remarks: 可管理角色
+              is_enabled: true
+              permission_ids: [1, 2, 5, 7, 9]
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.
+    "422":
+      description: Unprocessable Content.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+          example:
+            status: 1000
+            message: Parameter verification failed.
+            result:
+              code: ["The code has already been taken."]
+delete:
+  summary: Delete a role.
+  description: |
+    Requires the `delete role` permission. A role that is assigned to any user cannot be deleted.
+  tags:
+    - Role
+  operationId: deleteRole
+  parameters:
+    - $ref: "../../api.yaml#/components/parameters/Role"
+  responses:
+    "204":
+      description: No content.
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.
+    "409":
+      description: Conflict. The role is assigned to users.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          examples:
+            RoleIsInUse:
+              $ref: "../../api.yaml#/components/examples/response/RoleIsInUse"

@@ -112,6 +112,53 @@ UserDetail:
       type: boolean
     remark:
       type: ["string", "null"]
+RoleDetail:
+  type: object
+  properties:
+    id:
+      type: integer
+    name:
+      type: string
+    code:
+      type: string
+    remarks:
+      type: ["string", "null"]
+    is_enabled:
+      type: boolean
+    permission_ids:
+      description: ids of the bound permissions, in ascending order
+      type: array
+      items:
+        type: integer
+RoleInput:
+  type: object
+  properties:
+    name:
+      description: unique among roles without a tenant
+      type: string
+      maxLength: 125
+    code:
+      description: unique among roles without a tenant
+      type: string
+      maxLength: 50
+    remarks:
+      type: ["string", "null"]
+      maxLength: 10000
+    is_enabled:
+      description: whether the role is enabled, default is true
+      type: boolean
+    permission_ids:
+      description: |
+        ids of the permissions to bind, from `GET /permissions`. Send an empty array to bind none.
+        Replaces all permissions of the role.
+      type: array
+      uniqueItems: true
+      items:
+        type: integer
+  required:
+    - name
+    - code
+    - permission_ids
 SingleMedia:
   $ref: "./media/file.yaml"
 PluralMedia:

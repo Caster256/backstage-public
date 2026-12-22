@@ -23,12 +23,10 @@ enum FunctionName: string
 
     /**
      * menu 的名稱
-     *
-     * @return string
      */
     public function menuName(): string
     {
-        return match($this) {
+        return match ($this) {
             self::BACKSTAGE_MENU_SYSTEM => '系統管理',
             self::BACKSTAGE_MENU_BASIC_DATA => '基本資料管理',
             self::BACKSTAGE_MENU_ACCESS_LOG => '訪問紀錄',
@@ -39,9 +37,19 @@ enum FunctionName: string
     }
 
     /**
+     * 取得所屬的後台頁籤 case，作為權限分組的依據，頁籤本身回傳自己
+     */
+    public function toMenu(): self
+    {
+        return match ($this) {
+            self::USER => self::BACKSTAGE_MENU_USER,
+            self::ROLE => self::BACKSTAGE_MENU_ROLE,
+            default => $this,
+        };
+    }
+
+    /**
      * Get menu values.
-     *
-     * @return \Illuminate\Support\Collection
      */
     public static function menuValues(): Collection
     {
@@ -52,13 +60,11 @@ enum FunctionName: string
 
     /**
      * Get item values.
-     *
-     * @return \Illuminate\Support\Collection
      */
     public static function itemValues(): Collection
     {
         return collect(self::cases())
-            ->filter(fn ($case) => !str($case->name)->startsWith('BACKSTAGE_MENU'))
+            ->filter(fn ($case) => ! str($case->name)->startsWith('BACKSTAGE_MENU'))
             ->pluck('value');
     }
 }

@@ -98,6 +98,11 @@ UserIsExpired:
   value:
     status: 1028
     message: User has expired.
+RoleIsInUse:
+  summary: "status: 1029"
+  value:
+    status: 1029
+    message: Role is assigned to users.
 UserEntityOnlyOneLeft:
   summary: "status: 1019"
   value:

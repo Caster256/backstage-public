@@ -67,6 +67,7 @@ servers:
 
 tags:
   - name: Authentication
+  - name: Permission
   - name: Role
   - name: User
 
@@ -83,6 +84,14 @@ paths:
     $ref: "./paths/users/users.yaml"
   /users/{user}:
     $ref: "./paths/users/user.yaml"
+  # Role
+  /roles:
+    $ref: "./paths/roles/roles.yaml"
+  /roles/{role}:
+    $ref: "./paths/roles/role.yaml"
+  # Permission
+  /permissions:
+    $ref: "./paths/permissions/permissions.yaml"
 
 components:
   schemas:

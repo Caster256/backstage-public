@@ -1,0 +1,113 @@
+get:
+  summary: List the permissions that can be bound to a role.
+  description: |
+    Requires the `create role` or `update role` permission.
+
+    `actions` lists every action once. `groups` lists the backstage menus in menu order; `depth` and
+    `parent_key` describe the menu tree. Each group maps every action key to a permission id, or to
+    null when the group has no such permission. Permissions added by the seeder appear here without
+    code changes.
+
+    When any permission of a group is selected, the `view` permission of that group and of all of its
+    parent groups must also be selected (`POST /roles`, `PUT /roles/{role}`).
+  tags:
+    - Permission
+  operationId: listPermissions
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                properties:
+                  actions:
+                    type: array
+                    items:
+                      $ref: "../../api.yaml#/components/schemas/StrEnum"
+                  groups:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        key:
+                          type: string
+                        name:
+                          type: string
+                        depth:
+                          description: 0 for a top-level menu
+                          type: integer
+                        parent_key:
+                          description: key of the parent group, null for a top-level menu
+                          type: ["string", "null"]
+                        permissions:
+                          description: permission id of each action key, null when the group has no such permission
+                          type: object
+                          additionalProperties:
+                            type: ["integer", "null"]
+          example:
+            status: 200
+            message: Success.
+            result:
+              actions:
+                - key: view
+                  name: 檢視
+                - key: create
+                  name: 新增
+                - key: update
+                  name: 編輯
+                - key: delete
+                  name: 刪除
+              groups:
+                - key: backstage menu system
+                  name: 系統管理
+                  depth: 0
+                  parent_key: null
+                  permissions:
+                    view: 1
+                    create: null
+                    update: null
+                    delete: null
+                - key: backstage menu basic data
+                  name: 基本資料管理
+                  depth: 1
+                  parent_key: backstage menu system
+                  permissions:
+                    view: 2
+                    create: null
+                    update: null
+                    delete: null
+                - key: backstage menu role
+                  name: 角色管理
+                  depth: 2
+                  parent_key: backstage menu basic data
+                  permissions:
+                    view: 5
+                    create: 7
+                    update: 9
+                    delete: 10
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.

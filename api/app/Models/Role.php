@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Mattiverse\Userstamps\Traits\Userstamps;
 use OwenIt\Auditing\Auditable as AuditableTrait;
 use OwenIt\Auditing\Contracts\Auditable as AuditableInterface;
@@ -11,6 +13,10 @@ use Spatie\Permission\Models\Role as SpatieRole;
 class Role extends SpatieRole implements AuditableInterface
 {
     use AuditableTrait;
+
+    /** @use HasFactory<RoleFactory> */
+    use HasFactory;
+
     use Userstamps;
 
     /**
@@ -34,7 +40,7 @@ class Role extends SpatieRole implements AuditableInterface
     protected function casts(): array
     {
         return [
-            'status' => 'boolean',
+            'is_enabled' => 'boolean',
         ];
     }
 
@@ -44,8 +50,10 @@ class Role extends SpatieRole implements AuditableInterface
     protected $auditInclude = [
         'tenant_id',
         'name',
+        'code',
         'guard_name',
-        'status',
+        'remarks',
+        'is_enabled',
     ];
 
     /**
@@ -59,10 +67,6 @@ class Role extends SpatieRole implements AuditableInterface
 
     /**
      * scope a query to search
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @param string ...$values
-     * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeSearch(Builder $query, string ...$values): Builder
     {
