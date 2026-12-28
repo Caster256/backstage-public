@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use OTPHP\TOTP;
+use RuntimeException;
 
 class UserSeeder extends Seeder
 {
@@ -21,6 +22,12 @@ class UserSeeder extends Seeder
             return;
         }
 
+        $password = config('auth.super_admin.re486');
+
+        if (blank($password)) {
+            throw new RuntimeException('SUPER_ADMIN_RE486 is not set. Set it in .env before seeding the super admin.');
+        }
+
         DB::beginTransaction();
         try {
             $totp = TOTP::generate();
@@ -28,7 +35,7 @@ class UserSeeder extends Seeder
             // 新增使用者
             $user = User::query()->create([
                 'account' => $account,
-                're486' => config('auth.super_admin.re486'),
+                're486' => $password,
                 'name' => 'Super Admin',
                 'gender' => Gender::OTHER,
                 'enable_date' => now()->toDateString(),

@@ -69,7 +69,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => env('AUTH_MODEL', User::class),
             'connection' => env('DB_CONNECTION', 'forge'),
         ],
 
@@ -122,7 +122,7 @@ return [
 
     'super_admin' => [
         'account' => env('SUPER_ADMIN_ACCOUNT', 'super.admin@example.com'),
-        're486' => env('SUPER_ADMIN_RE486', 'WJ!Z76JP')
+        're486' => env('SUPER_ADMIN_RE486'),
     ],
 
 ];

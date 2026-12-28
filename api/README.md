@@ -19,6 +19,8 @@
    13. TENANT_ENABLE (如果需要多資料庫)
    14. FILE_PATH (若環境為 window 請修改相對應的路徑)
    15. BACKUP_PATH (若環境為 window 請修改相對應的路徑)
+   16. SUPER_ADMIN_ACCOUNT (超級管理員帳號)
+   17. SUPER_ADMIN_RE486 (超級管理員密碼，必填，未設定時執行 db:seed 會報錯)
 
 2. composer install
 3. php artisan key:generate
