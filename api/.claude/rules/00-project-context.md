@@ -89,6 +89,9 @@ Before creating new files or directories, inspect the existing project structure
   - Services: `App\Services\<Group>\<Feature>\`
   - OpenAPI docs: `storage/api-docs/<group>/src/paths/<feature>/`
 - `app/Traits/`: Traits copied in from another project. Some are domain-specific (for example facility database switching). Check each one's dependencies and relevance before using it.
+- Git branching: Git Flow. `develop` is the integration branch and `main` is the main branch.
+  - New features: before editing, create `feature/<kebab-case-name>` from `develop`. When the work is finished and its tests pass, merge it back into the local `develop` with `--no-ff`.
+  - Committing on the feature branch and merging it into the local `develop` are part of this workflow and need no separate approval. Pushing, changing `main`, and deleting branches still require an explicit request.
 - Other naming and module boundary conventions: follow Laravel defaults and `.claude/rules/` until defined
 
 These conventions should reflect actual project decisions, not generic assumptions.
