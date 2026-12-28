@@ -149,7 +149,7 @@ return [
      * (view the latest version of this package's migration file)
      */
 
-    'teams' => true,
+    'teams' => env('TENANT_ENABLE', false),
 
     /*
      * The class to use to resolve the permissions team id

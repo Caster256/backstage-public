@@ -122,7 +122,7 @@ return [
 
     'super_admin' => [
         'account' => env('SUPER_ADMIN_ACCOUNT', 'super.admin@example.com'),
-        'rm486' => env('SUPER_ADMIN_RM486', 'WJ!Z76JP')
+        're486' => env('SUPER_ADMIN_RE486', 'WJ!Z76JP')
     ],
 
 ];

@@ -16,8 +16,9 @@
    10. L5_SWAGGER_SERVER_DOMAIN_DEFAULT (若需要 api 文件再填即可)
    11. L5_SWAGGER_SERVER_DOMAINS (若需要 api 文件再填即可)
    12. PASSPORT_ACCESS_TOKEN_LIFETIME (登入時效)
-   13. FILE_PATH (若環境為 window 請修改相對應的路徑)
-   14. BACKUP_PATH (若環境為 window 請修改相對應的路徑)
+   13. TENANT_ENABLE (如果需要多資料庫)
+   14. FILE_PATH (若環境為 window 請修改相對應的路徑)
+   15. BACKUP_PATH (若環境為 window 請修改相對應的路徑)
 
 2. composer install
 3. php artisan key:generate
