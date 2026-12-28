@@ -134,11 +134,11 @@ RoleInput:
   type: object
   properties:
     name:
-      description: unique among roles without a tenant
+      description: unique among roles (among roles without a tenant when multi-tenancy is enabled)
       type: string
       maxLength: 125
     code:
-      description: unique among roles without a tenant
+      description: unique among roles (among roles without a tenant when multi-tenancy is enabled)
       type: string
       maxLength: 50
     remarks:

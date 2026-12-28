@@ -136,8 +136,9 @@ get:
 post:
   summary: Create a role.
   description: |
-    Requires the `create role` permission. The role is created without a tenant (`tenant_id` is null)
-    and with the `api` guard; neither can be set by the client.
+    Requires the `create role` permission. The role is created with the `api` guard,
+    which cannot be set by the client. When multi-tenancy is enabled (`TENANT_ENABLE=true`), the role
+    is created without a tenant, which cannot be set by the client either.
 
     Get the permissions that can be bound from `GET /permissions`. When any permission of a group is
     selected, `permission_ids` must also include the `view` permission of that group and of all of its

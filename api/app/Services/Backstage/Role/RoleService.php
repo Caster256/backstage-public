@@ -41,14 +41,14 @@ class RoleService
     }
 
     /**
-     * 新增角色並綁定權限，尚未實作多租戶，tenant_id 固定為 null
+     * 新增角色並綁定權限，啟用多租戶時才有 tenant_id，目前固定為 null
      */
     public function create(Collection $data): Role
     {
         return DB::transaction(function () use ($data) {
             $role = Role::create([
                 ...$this->toAttributes($data),
-                'tenant_id' => null,
+                ...(config('permission.teams') ? ['tenant_id' => null] : []),
                 'guard_name' => PermissionService::GUARD_NAME,
             ]);
 

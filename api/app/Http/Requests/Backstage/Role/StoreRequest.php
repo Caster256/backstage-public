@@ -63,12 +63,12 @@ class StoreRequest extends FormRequest
     }
 
     /**
-     * 角色欄位不可重複，tenant_id 為 null 時資料庫的 unique index 不會檢查，需由驗證處理
+     * 角色欄位不可重複。啟用多租戶時才有 tenant_id，且為 null 時資料庫的 unique index 不會檢查，需由驗證處理
      */
     protected function uniqueRole(string $column): Unique
     {
         return Rule::unique(Role::class, $column)
-            ->whereNull('tenant_id')
-            ->where('guard_name', PermissionService::GUARD_NAME);
+            ->where('guard_name', PermissionService::GUARD_NAME)
+            ->when(config('permission.teams'), fn (Unique $rule) => $rule->whereNull('tenant_id'));
     }
 }
