@@ -45,6 +45,16 @@ function rolePayload(array $overrides = []): array
     ];
 }
 
+/**
+ * 啟用多租戶時 roles 才有 tenant_id，新增的角色固定為 null
+ *
+ * @return array<string, null>
+ */
+function withoutTenant(): array
+{
+    return config('permission.teams') ? ['tenant_id' => null] : [];
+}
+
 describe('access', function () {
     it('returns 401 when no token is provided', function () {
         getJson('/api/backstage/roles')
@@ -212,7 +222,7 @@ describe('store', function () {
 
         assertDatabaseHas('roles', [
             'id' => $id,
-            'tenant_id' => null,
+            ...withoutTenant(),
             'guard_name' => 'api',
             'is_enabled' => true,
         ]);
@@ -237,7 +247,7 @@ describe('store', function () {
             ->assertCreated()
             ->json('result.id');
 
-        assertDatabaseHas('roles', ['id' => $id, 'tenant_id' => null, 'guard_name' => 'api']);
+        assertDatabaseHas('roles', ['id' => $id, ...withoutTenant(), 'guard_name' => 'api']);
     });
 
     it('returns every required field when the payload is empty', function () {

@@ -19,8 +19,8 @@ class RoleFactory extends Factory
     public function definition(): array
     {
         return [
-            // 尚未實作多租戶，tenant_id 固定為 null
-            'tenant_id' => null,
+            // 啟用多租戶時才有 tenant_id，目前固定為 null
+            ...(config('permission.teams') ? ['tenant_id' => null] : []),
             'name' => fake()->unique()->lexify('role-????????'),
             'code' => fake()->unique()->lexify('code-????????'),
             'guard_name' => PermissionService::GUARD_NAME,
