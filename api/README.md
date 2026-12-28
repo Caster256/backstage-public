@@ -30,12 +30,7 @@
 
    What should we name the personal access client?
 
-   Api Personal Access Client  
-   將產生的 Client ID、Client secret 分別加到 .env
-
-   PASSPORT_CLIENT_ID="你的 Client ID"
-
-   PASSPORT_CLIENT_SECRET="你的 Client secret"
+   "Api Personal Access Client"
    
 8. php artisan ciphersweet:generate-key
 9. php artisan db:seed
@@ -50,4 +45,5 @@
 
 # 若有需要 swagger 文件再安裝
 1. npm install -g @apidevtools/swagger-cli
-2. swagger-cli bundle storage/api-docs/src/api.yaml --outfile storage/api-docs/dist/api.yaml --type yaml
+2. swagger-cli bundle storage/api-docs/backstage/src/api.yaml --outfile storage/api-docs/backstage/dist/api.yaml --type yaml
+3. swagger-cli bundle storage/api-docs/common/src/api.yaml --outfile storage/api-docs/common/dist/api.yaml --type yaml
