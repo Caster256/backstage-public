@@ -4,9 +4,11 @@ use App\Enums\Passport\Scope;
 use App\Enums\Permission\ActionName;
 use App\Enums\Permission\FunctionName;
 use App\Http\Controllers\Api\Backstage\Auth;
+use App\Http\Controllers\Api\Backstage\Option\OptionController;
 use App\Http\Controllers\Api\Backstage\Permission\PermissionController;
 use App\Http\Controllers\Api\Backstage\Role\RoleController;
 use App\Http\Controllers\Api\Backstage\User\UserController;
+use App\Http\Controllers\Api\Backstage\User\UserPermissionController;
 
 $all = Scope::ALL->value;
 
@@ -65,6 +67,16 @@ Route::middleware([
             Route::put('/{user}', [UserController::class, 'update'])
                 ->whereNumber('user')
                 ->middleware("permission:$update");
+
+            // 綁定的角色與權限
+            Route::get('/{user}/permissions', [UserPermissionController::class, 'show'])
+                ->whereNumber('user')
+                ->middleware("permission:$update");
+
+            // 綁定角色與自選權限
+            Route::put('/{user}/permissions', [UserPermissionController::class, 'update'])
+                ->whereNumber('user')
+                ->middleware("permission:$update");
         });
 
         /**
@@ -75,10 +87,15 @@ Route::middleware([
             $create = ActionName::CREATE->value.' '.FunctionName::ROLE->value;
             $update = ActionName::UPDATE->value.' '.FunctionName::ROLE->value;
             $delete = ActionName::DELETE->value.' '.FunctionName::ROLE->value;
+            $updateUser = ActionName::UPDATE->value.' '.FunctionName::USER->value;
 
             // 列表
             Route::get('/', [RoleController::class, 'index'])
                 ->middleware("permission:$view");
+
+            // 各角色的權限對照，帳號綁定角色時使用
+            Route::get('/permissions', [RoleController::class, 'permissions'])
+                ->middleware("permission:$updateUser");
 
             // 單筆
             Route::get('/{role}', [RoleController::class, 'show'])
@@ -106,9 +123,16 @@ Route::middleware([
         Route::prefix('/permissions')->group(function () {
             $create = ActionName::CREATE->value.' '.FunctionName::ROLE->value;
             $update = ActionName::UPDATE->value.' '.FunctionName::ROLE->value;
+            $updateUser = ActionName::UPDATE->value.' '.FunctionName::USER->value;
 
-            // 可綁定的權限清單，新增或修改角色時使用
+            // 可綁定的權限清單，新增或修改角色、帳號綁定權限時使用
             Route::get('/', [PermissionController::class, 'index'])
-                ->middleware("permission:$create|$update");
+                ->middleware("permission:$create|$update|$updateUser");
         });
+
+        /**
+         * Option
+         */
+        // 共用選項，只需登入，不判斷權限
+        Route::get('/options/{type}', [OptionController::class, 'index']);
     });

@@ -411,3 +411,26 @@ describe('destroy', function () {
             ->assertNotFound();
     });
 });
+
+describe('permissions', function () {
+    it('returns 403 when the user cannot update users', function () {
+        actingAsUserWithPermission('view backstage menu role');
+
+        getJson('/api/backstage/roles/permissions')->assertForbidden();
+    });
+
+    it('lists the permission ids of every role', function () {
+        actingAsUserWithPermission('update user');
+        $role = Role::factory()->create()->givePermissionTo('create user', 'create role');
+        $emptyRole = Role::factory()->create();
+
+        $response = getJson('/api/backstage/roles/permissions')->assertOk();
+
+        $permissionIds = [permissionId('create user'), permissionId('create role')];
+        sort($permissionIds);
+        expect(collect($response->json('result'))->whereIn('id', [$role->id, $emptyRole->id])->values()->all())->toBe([
+            ['id' => $role->id, 'permission_ids' => $permissionIds],
+            ['id' => $emptyRole->id, 'permission_ids' => []],
+        ]);
+    });
+});

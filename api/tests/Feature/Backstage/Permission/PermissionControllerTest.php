@@ -14,7 +14,7 @@ describe('access', function () {
             ->assertExactJson(['status' => 401, 'message' => 'Unauthenticated.']);
     });
 
-    it('returns 403 when the user cannot create or update roles', function (array $permissions) {
+    it('returns 403 when the user cannot create or update roles or update users', function (array $permissions) {
         $permissions === []
             ? Passport::actingAs(User::factory()->create(), [Scope::ALL->value])
             : actingAsUserWithPermission(...$permissions);
@@ -27,13 +27,14 @@ describe('access', function () {
         'only the role view permission' => [['view backstage menu role']],
     ]);
 
-    it('lists the permissions when the user can create or update roles', function (string $permission) {
+    it('lists the permissions when the user can create or update roles or update users', function (string $permission) {
         actingAsUserWithPermission($permission);
 
         getJson('/api/backstage/permissions')->assertOk();
     })->with([
         'create role',
         'update role',
+        'update user',
     ]);
 });
 

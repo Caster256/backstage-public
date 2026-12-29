@@ -7,6 +7,7 @@ use App\Http\Requests\Backstage\Role\IndexRequest;
 use App\Http\Requests\Backstage\Role\StoreRequest;
 use App\Http\Requests\Backstage\Role\UpdateRequest;
 use App\Http\Responses\Backstage\Role\Index\RoleResponse as IndexRoleResponse;
+use App\Http\Responses\Backstage\Role\Permission\RolePermissionResponse;
 use App\Http\Responses\Backstage\Role\RoleResponse;
 use App\Models\Role;
 use App\Services\Backstage\Role\RoleService;
@@ -46,6 +47,14 @@ class RoleController extends Controller
     public function show(Role $role): JsonResponse
     {
         return $this->okResponse(RoleResponse::make($role->load('permissions')));
+    }
+
+    /**
+     * 各角色的權限對照
+     */
+    public function permissions(): JsonResponse
+    {
+        return $this->okResponse(RolePermissionResponse::collection($this->roleService->listWithPermissions()));
     }
 
     /**

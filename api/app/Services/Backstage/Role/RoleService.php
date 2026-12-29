@@ -6,6 +6,7 @@ use App\Enums\Http\ResponseStatus;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Services\Backstage\Permission\PermissionService;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -38,6 +39,20 @@ class RoleService
             // 預設排序，同時避免排序值相同時分頁資料重複或遺漏
             ->orderByDesc('id')
             ->jsonPaginate(self::PER_PAGE, self::PER_PAGE);
+    }
+
+    /**
+     * 所有角色與其綁定的權限
+     *
+     * @return EloquentCollection<int, Role>
+     */
+    public function listWithPermissions(): EloquentCollection
+    {
+        return Role::query()
+            ->with('permissions:id')
+            ->where('guard_name', PermissionService::GUARD_NAME)
+            ->orderBy('id')
+            ->get(['id']);
     }
 
     /**
