@@ -1,0 +1,50 @@
+get:
+  summary: List the permission ids of every role.
+  description: |
+    Requires the `update user` permission. Used when binding roles to a user, not paginated. Disabled
+    roles are included, but they do not grant their permissions.
+  tags:
+    - Role
+  operationId: listRolePermissions
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: array
+                items:
+                  $ref: "../../api.yaml#/components/schemas/RolePermission"
+          example:
+            status: 200
+            message: Success.
+            result:
+              - id: 1
+                permission_ids: [1, 2, 5, 8]
+              - id: 3
+                permission_ids: []
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.

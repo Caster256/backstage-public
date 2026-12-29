@@ -1,0 +1,70 @@
+get:
+  summary: List the options of a type.
+  description: |
+    Only requires a logged-in user, no permission is needed. Not paginated.
+
+    - `role`: every role ordered by name, including disabled ones
+  tags:
+    - Option
+  operationId: listOptions
+  parameters:
+    - in: path
+      name: type
+      required: true
+      schema:
+        type: string
+        enum: [role]
+      description: option type
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: array
+                items:
+                  $ref: "../../api.yaml#/components/schemas/RoleOption"
+          example:
+            status: 200
+            message: Success.
+            result:
+              - id: 1
+                name: 系統管理員
+                is_enabled: true
+              - id: 3
+                name: 訪客
+                is_enabled: false
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden. The token does not have the `all` scope.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "404":
+      description: Not found.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 404
+            message: Not found.

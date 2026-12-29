@@ -159,6 +159,44 @@ RoleInput:
     - name
     - code
     - permission_ids
+UserPermission:
+  type: object
+  properties:
+    role_ids:
+      description: ids of the assigned roles, including disabled ones, in ascending order
+      type: array
+      items:
+        type: integer
+    permission_ids:
+      description: ids of the self-selected permissions, in ascending order
+      type: array
+      items:
+        type: integer
+    role_permission_ids:
+      description: ids of the permissions granted by the assigned roles that are enabled, in ascending order
+      type: array
+      items:
+        type: integer
+RolePermission:
+  type: object
+  properties:
+    id:
+      description: role id
+      type: integer
+    permission_ids:
+      description: ids of the bound permissions, in ascending order
+      type: array
+      items:
+        type: integer
+RoleOption:
+  type: object
+  properties:
+    id:
+      type: integer
+    name:
+      type: string
+    is_enabled:
+      type: boolean
 SingleMedia:
   $ref: "./media/file.yaml"
 PluralMedia:

@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Passport\HasApiTokens;
 use Mattiverse\Userstamps\Traits\Userstamps;
@@ -26,6 +27,7 @@ use Spatie\LaravelCipherSweet\Concerns\UsesCipherSweet;
 use Spatie\LaravelCipherSweet\Contracts\CipherSweetEncrypted;
 use OwenIt\Auditing\Auditable as AuditableTrait;
 use OwenIt\Auditing\Contracts\Auditable as AuditableInterface;
+use Spatie\Permission\Contracts\Permission as PermissionContract;
 use Spatie\Permission\Traits\HasRoles;
 
 #[Hidden(['re486', 'remember_token'])]
@@ -287,5 +289,32 @@ class User extends Authenticatable implements CipherSweetEncrypted, MustVerifyEm
     public function accessLogs() : MorphMany
     {
         return $this->morphMany(AccessLog::class, 'model');
+    }
+
+    /**
+     * 取得角色帶來的權限，停用的角色不給予權限
+     *
+     * @return Collection<int, Permission>
+     */
+    public function getPermissionsViaRoles(): Collection
+    {
+        return $this->loadMissing('roles.permissions')
+            ->roles
+            ->where('is_enabled', true)
+            ->flatMap(fn (Role $role) => $role->permissions)
+            ->unique('id')
+            ->values();
+    }
+
+    /**
+     * 是否透過角色擁有權限，停用的角色不給予權限
+     */
+    protected function hasPermissionViaRole(PermissionContract $permission): bool
+    {
+        return $this->loadMissing('roles')
+            ->roles
+            ->where('is_enabled', true)
+            ->intersect($permission->roles)
+            ->isNotEmpty();
     }
 }
