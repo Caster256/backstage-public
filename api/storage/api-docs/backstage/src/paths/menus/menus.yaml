@@ -1,0 +1,65 @@
+get:
+  summary: List the backstage menus of the logged-in user.
+  description: |
+    Only requires a logged-in user. Returns a tree in menu order, limited to the enabled and shown menus
+    that the user can view.
+
+    A menu is hidden together with all of its children. A directory without visible children is still
+    returned with an empty `children`.
+  tags:
+    - Menu
+  operationId: listMenus
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: array
+                items:
+                  $ref: "../../api.yaml#/components/schemas/MyMenu"
+          example:
+            status: 200
+            message: Success.
+            result:
+              - id: 1
+                name: 系統管理
+                icon: null
+                key: null
+                url: null
+                is_external: false
+                is_new_page: false
+                children:
+                  - id: 2
+                    name: 訪問紀錄
+                    icon: ScrollText
+                    key: ACCESS-LOG
+                    url: null
+                    is_external: false
+                    is_new_page: false
+                    children: []
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden. The token does not have the `all` scope.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.

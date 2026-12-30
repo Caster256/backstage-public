@@ -49,6 +49,17 @@ enum FunctionName: string
     }
 
     /**
+     * 所屬頁籤的代碼，供前端判斷權限，例如 view backstage menu user 與 create user 都是 user
+     */
+    public function key(): string
+    {
+        return str($this->toMenu()->value)
+            ->after('backstage menu ')
+            ->replace(' ', '_')
+            ->toString();
+    }
+
+    /**
      * Get menu values.
      */
     public static function menuValues(): Collection
