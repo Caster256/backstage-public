@@ -77,6 +77,8 @@ paths:
   # Authentication
   /auth/login:
     $ref: "./paths/auth/login.yaml"
+  /auth/logout:
+    $ref: "./paths/auth/logout.yaml"
   /auth/mfa/send:
     $ref: "./paths/auth/mfa/send.yaml"
   /auth/mfa/verify:

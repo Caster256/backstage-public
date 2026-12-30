@@ -6,8 +6,6 @@ use App\Enums\Http\ResponseStatus;
 use App\Enums\Passport\Scope;
 use App\Models\User;
 use Illuminate\Support\Collection;
-use Laravel\Passport\Bridge\AccessTokenRepository;
-use Laravel\Passport\Bridge\RefreshTokenRepository;
 use Laravel\Passport\Token;
 
 class AuthService
@@ -15,12 +13,10 @@ class AuthService
     /**
      * 登入
      *
-     * @param \Illuminate\Support\Collection $data
-     * @param bool $mfaEnabled
      *
-     * @return array{0: \App\Models\User|null, 1: \Illuminate\Support\Collection, 2: \App\Enums\Http\ResponseStatus|null} 使用者、token 資料、登入失敗的原因
+     * @return array{0: User|null, 1: Collection, 2: ResponseStatus|null} 使用者、token 資料、登入失敗的原因
      */
-    public function login(Collection $data, bool $mfaEnabled) : array
+    public function login(Collection $data, bool $mfaEnabled): array
     {
         $user = User::query()
             ->where('account', $data['account'])
@@ -46,10 +42,6 @@ class AuthService
      * 取得使用者不能登入的原因，可以登入時回傳 null
      *
      * 啟用日期與終止日期當天皆可登入，未設定則不限制
-     *
-     * @param \App\Models\User $user
-     *
-     * @return \App\Enums\Http\ResponseStatus|null
      */
     public function findLoginRestriction(User $user): ?ResponseStatus
     {
@@ -65,22 +57,11 @@ class AuthService
 
     /**
      * 刷新 access token
-     *
-     * @param string $refreshToken
-     * @return void
      */
-    public function refreshToken(string $refreshToken) : void
-    {
-
-    }
+    public function refreshToken(string $refreshToken): void {}
 
     /**
      * 建立個人 token
-     *
-     * @param \App\Enums\Passport\Scope $scope
-     * @param \App\Models\User|null $user
-     *
-     * @return \Illuminate\Support\Collection
      */
     public function createPersonalToken(Scope $scope, ?User $user = null): Collection
     {
@@ -93,17 +74,14 @@ class AuthService
         $newToken = $user?->createToken($scope->description(), [$scope->value]);
 
         return collect([
-            "token_type" => "Bearer",
+            'token_type' => 'Bearer',
             'expires_in' => now()->diffInSeconds($newToken?->token->expires_at),
-            "access_token" => $newToken?->accessToken,
+            'access_token' => $newToken?->accessToken,
         ]);
     }
 
     /**
      * 註銷使用者所有的 token
-     *
-     * @param \App\Models\User $user
-     * @return void
      */
     public function revokeTokens(User $user): void
     {
@@ -119,19 +97,10 @@ class AuthService
     }
 
     /**
-     * 登出
-     *
-     * @return void
+     * 登出，同一帳號只會有一個有效的 token，因此註銷所有 token
      */
-    public function logout() : void
+    public function logout(User $user): void
     {
-        $user = auth('api')->user();
-        $tokenId = $user->token()->id;
-
-        $AccesstokenRepository = app(AccessTokenRepository::class);
-        $refreshTokenRepository = app(RefreshTokenRepository::class);
-
-        $AccesstokenRepository->revokeAccessToken($tokenId);
-        $refreshTokenRepository->revokeRefreshTokensByAccessTokenId($tokenId);
+        $this->revokeTokens($user);
     }
 }

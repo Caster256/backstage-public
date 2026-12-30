@@ -48,3 +48,118 @@ get:
           example:
             status: 403
             message: Forbidden.
+put:
+  summary: Update the profile of the logged-in user.
+  description: |
+    Only requires a logged-in user, no permission is needed. The account cannot be changed here.
+
+    Leave `password` empty to keep the current password. Changing the password revokes all tokens of the
+    user, including the current one, and no new token is returned: the client must log in again.
+  tags:
+    - Authentication
+  operationId: updateMe
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            name:
+              type: string
+              maxLength: 255
+            gender:
+              description: |
+                - 0: male
+                - 1: female
+                - 2: other
+              type: ["integer", "null"]
+              enum: [0, 1, 2, null]
+            birth:
+              description: must not be in the future
+              type: ["string", "null"]
+              format: date
+            current_password:
+              description: required when password is filled
+              type: ["string", "null"]
+              format: password
+            password:
+              description: leave empty to keep the current password, must be different from the current password
+              type: ["string", "null"]
+              format: password
+              minLength: 8
+          required:
+            - name
+        example:
+          name: 王小明
+          gender: 0
+          birth: "1990-01-01"
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/Me"
+          example:
+            status: 200
+            message: Success.
+            result:
+              id: 1
+              account: user@example.com
+              name: 王小明
+              gender:
+                key: 0
+                name: 男性
+              birth: "1990-01-01"
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden. The token does not have the `all` scope.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
+    "422":
+      description: Unprocessable Content. Nothing is saved.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+          example:
+            status: 1000
+            message: Parameter verification failed.
+            result:
+              current_password: ["The password is incorrect."]
+    "429":
+      description: |
+        Too many wrong current passwords, no response body. Only applies when changing the password.
+        See the `Retry-After` header.

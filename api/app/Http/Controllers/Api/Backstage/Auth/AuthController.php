@@ -11,6 +11,7 @@ use App\Services\Backstage\Log\AccessLogService;
 use App\Services\Backstage\RateLimiter\RateLimiterService;
 use App\Traits\Http\ApiResponseTrait;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class AuthController extends Controller
@@ -87,5 +88,15 @@ class AuthController extends Controller
             'identity' => $loginResult,
             'user' => UserResponse::make($user),
         ]);
+    }
+
+    /**
+     * 登出
+     */
+    public function logout(Request $request): JsonResponse
+    {
+        $this->authService->logout($request->user());
+
+        return $this->okResponse();
     }
 }

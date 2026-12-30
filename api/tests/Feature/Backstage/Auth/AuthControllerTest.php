@@ -1,11 +1,13 @@
 <?php
 
 use App\Enums\Http\ResponseStatus;
+use App\Enums\Passport\Scope;
 use App\Models\User;
 use Illuminate\Testing\TestResponse;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\withToken;
 
 beforeEach(function () {
     config(['captcha.disable' => true, 'mfa.enabled' => false]);
@@ -65,4 +67,30 @@ it('returns 404 without revealing the account state when the password is wrong',
     login($user, 'wrong-password')
         ->assertNotFound()
         ->assertJsonPath('status', ResponseStatus::INVALID_USER->value);
+});
+
+describe('logout', function () {
+    it('returns 401 when no token is provided', function () {
+        postJson('/api/backstage/auth/logout')->assertUnauthorized();
+    });
+
+    it('revokes the token so that it can no longer be used', function (Scope $scope) {
+        $user = User::factory()->create();
+        $token = $user->createToken('test', [$scope->value])->accessToken;
+
+        withToken($token)
+            ->postJson('/api/backstage/auth/logout')
+            ->assertOk()
+            ->assertExactJson(['status' => 200, 'message' => 'Success.']);
+
+        expect($user->tokens()->where('revoked', false)->count())->toBe(0);
+
+        // 清除 guard 快取的使用者，讓下一個請求重新驗證 token
+        app('auth')->forgetGuards();
+
+        withToken($token)->postJson('/api/backstage/auth/logout')->assertUnauthorized();
+    })->with([
+        'full token' => Scope::ALL,
+        'mfa token' => Scope::MFA,
+    ]);
 });
