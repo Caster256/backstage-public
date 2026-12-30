@@ -67,6 +67,7 @@ servers:
 
 tags:
   - name: Authentication
+  - name: Menu
   - name: Option
   - name: Permission
   - name: Role
@@ -80,6 +81,13 @@ paths:
     $ref: "./paths/auth/mfa/send.yaml"
   /auth/mfa/verify:
     $ref: "./paths/auth/mfa/verify.yaml"
+  /auth/me:
+    $ref: "./paths/auth/me.yaml"
+  /auth/permissions:
+    $ref: "./paths/auth/permissions.yaml"
+  # Menu
+  /menus:
+    $ref: "./paths/menus/menus.yaml"
   # User
   /users:
     $ref: "./paths/users/users.yaml"

@@ -7,6 +7,7 @@ use App\Enums\Permission\ActionName;
 use App\Enums\Permission\FunctionName;
 use App\Models\MenuItem;
 use App\Models\Permission;
+use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -56,6 +57,33 @@ class PermissionService
                 ];
             })
             ->values();
+    }
+
+    /**
+     * 使用者在各功能擁有的動作，固定列出所有功能與動作，超級管理員不受權限限制因此回傳 null
+     *
+     * @return array<string, array<string, bool>>|null
+     */
+    public function abilities(User $user): ?array
+    {
+        if ($user->is_super_admin) {
+            return null;
+        }
+
+        $granted = $user->getAllPermissions()
+            ->map(fn (Permission $permission) => $this->parse($permission->name))
+            ->filter()
+            ->map(fn (object $parsed) => "{$parsed->function->key()}.{$parsed->action->value}");
+
+        return collect(FunctionName::cases())
+            ->map(fn (FunctionName $function) => $function->key())
+            ->unique()
+            ->mapWithKeys(fn (string $key) => [
+                $key => ActionName::values()
+                    ->mapWithKeys(fn (string $action) => [$action => $granted->contains("{$key}.{$action}")])
+                    ->all(),
+            ])
+            ->all();
     }
 
     /**

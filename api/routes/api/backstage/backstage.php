@@ -4,6 +4,7 @@ use App\Enums\Passport\Scope;
 use App\Enums\Permission\ActionName;
 use App\Enums\Permission\FunctionName;
 use App\Http\Controllers\Api\Backstage\Auth;
+use App\Http\Controllers\Api\Backstage\Menu\MenuController;
 use App\Http\Controllers\Api\Backstage\Option\OptionController;
 use App\Http\Controllers\Api\Backstage\Permission\PermissionController;
 use App\Http\Controllers\Api\Backstage\Role\RoleController;
@@ -42,6 +43,23 @@ Route::middleware([
     'auth:api',
 ])
     ->group(function () {
+        /**
+         * 登入者，只需登入，不判斷權限
+         */
+        Route::prefix('/auth')->group(function () {
+            // 個人資料
+            Route::get('/me', [Auth\MeController::class, 'show']);
+
+            // 擁有的權限
+            Route::get('/permissions', [Auth\MeController::class, 'permissions']);
+        });
+
+        /**
+         * Menu
+         */
+        // 後台選單，只需登入，內容依登入者的權限過濾
+        Route::get('/menus', [MenuController::class, 'index']);
+
         /**
          * User
          */

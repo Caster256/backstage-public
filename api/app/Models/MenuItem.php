@@ -45,7 +45,7 @@ class MenuItem extends Model implements AuditableInterface
     protected function casts(): array
     {
         return [
-            'status' => 'boolean',
+            'is_enabled' => 'boolean',
             'is_external' => 'boolean',
             'is_new_page' => 'boolean',
             'is_show' => 'boolean',
@@ -71,8 +71,6 @@ class MenuItem extends Model implements AuditableInterface
 
     /**
      * nestedset scope
-     *
-     * @return array|null
      */
     protected function getScopeAttributes(): ?array
     {
@@ -85,7 +83,7 @@ class MenuItem extends Model implements AuditableInterface
     protected $auditInclude = [
         'name',
         'icon',
-        'status',
+        'is_enabled',
     ];
 
     /**
@@ -97,8 +95,6 @@ class MenuItem extends Model implements AuditableInterface
 
     /**
      * relationship with menu
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function menu(): BelongsTo
     {
@@ -107,8 +103,6 @@ class MenuItem extends Model implements AuditableInterface
 
     /**
      * relationship with permission
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function permission(): BelongsTo
     {

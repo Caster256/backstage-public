@@ -1,0 +1,53 @@
+get:
+  summary: Get the permissions of the logged-in user.
+  description: |
+    Only requires a logged-in user, no permission is needed.
+
+    Used by the frontend to decide which buttons to show. Every function and action is always listed.
+    `permissions` is null for a super admin, who is allowed to do everything.
+  tags:
+    - Authentication
+  operationId: getMyPermissions
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+              message:
+                type: string
+              result:
+                $ref: "../../api.yaml#/components/schemas/MyPermission"
+          example:
+            status: 200
+            message: Success.
+            result:
+              is_super_admin: false
+              permissions:
+                system: { view: true, create: false, update: false, delete: false }
+                basic_data: { view: true, create: false, update: false, delete: false }
+                access_log: { view: false, create: false, update: false, delete: false }
+                user: { view: true, create: true, update: true, delete: false }
+                role: { view: false, create: false, update: false, delete: false }
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
+    "403":
+      description: Forbidden. The token does not have the `all` scope.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 403
+            message: Forbidden.
