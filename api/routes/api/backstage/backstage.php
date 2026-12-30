@@ -22,6 +22,10 @@ Route::prefix('/auth')->group(function () {
     // 登入
     Route::post('/login', [Auth\AuthController::class, 'login']);
 
+    // 登出，不限制 scope，二次驗證前也可以登出
+    Route::post('/logout', [Auth\AuthController::class, 'logout'])
+        ->middleware('auth:api');
+
     // 二次驗證
     Route::prefix('/mfa')
         ->middleware([
@@ -49,6 +53,9 @@ Route::middleware([
         Route::prefix('/auth')->group(function () {
             // 個人資料
             Route::get('/me', [Auth\MeController::class, 'show']);
+
+            // 修改個人資料與密碼
+            Route::put('/me', [Auth\MeController::class, 'update']);
 
             // 擁有的權限
             Route::get('/permissions', [Auth\MeController::class, 'permissions']);

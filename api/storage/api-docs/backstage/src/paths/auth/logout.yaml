@@ -1,0 +1,27 @@
+post:
+  summary: Logout.
+  description: |
+    Revokes all tokens of the logged-in user. Only requires a valid token of any scope, so a user who
+    has not completed MFA can log out too.
+  tags:
+    - Authentication
+  operationId: logout
+  responses:
+    "200":
+      description: Ok.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 200
+            message: Success.
+    "401":
+      description: Unauthenticated.
+      content:
+        application/json:
+          schema:
+            $ref: "../../api.yaml#/components/schemas/ResponseNoResult"
+          example:
+            status: 401
+            message: Unauthenticated.
